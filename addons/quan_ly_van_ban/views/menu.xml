@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== ACTIONS ==================== -->
+    <!-- Action cho Văn bản đến -->
+    <record id="action_van_ban_den" model="ir.actions.act_window">
+        <field name="name">Văn bản đến</field>
+        <field name="res_model">van_ban_den</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thêm văn bản đến đầu tiên
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action cho Văn bản đi -->
+    <record id="action_van_ban_di" model="ir.actions.act_window">
+        <field name="name">Văn bản đi</field>
+        <field name="res_model">van_ban_di</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thêm văn bản đi đầu tiên
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action cho Loại văn bản -->
+    <record id="action_loai_van_ban" model="ir.actions.act_window">
+        <field name="name">Loại văn bản</field>
+        <field name="res_model">loai_van_ban</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thêm loại văn bản đầu tiên
+            </p>
+        </field>
+    </record>
+
+    <!-- Action cho Văn bản (Document Management) -->
+    <record id="action_van_ban_document" model="ir.actions.act_window">
+        <field name="name">Tất cả văn bản</field>
+        <field name="res_model">van_ban.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="van_ban_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thêm văn bản đầu tiên vào hệ thống
+            </p>
+        </field>
+    </record>
+
+    <!-- Action cho Thư mục văn bản -->
+    <record id="action_van_ban_folder_main" model="ir.actions.act_window">
+        <field name="name">Thư mục văn bản</field>
+        <field name="res_model">van_ban.folder</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="view_van_ban_folder_kanban"/>
+        <field name="search_view_id" ref="van_ban_folder_search"/>
+        <field name="context" eval="{'search_default_group_by_kanban_group': 1, 'default_group_by': 'kanban_group'}"/>
+        <!-- Show only employee and common/document folders in this Kanban (hide administrative department nodes) -->
+        <field name="domain">[('folder_type','in', ['employee','document_type','general','customer'])]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo thư mục để tổ chức văn bản
+            </p>
+            <p>
+                Danh sách tự động nhóm theo 3 cột: Nhân viên, Phòng ban và Chung.
+            </p>
+            <p>
+                Phiên bản hiển thị rút gọn chỉ còn số lượng văn bản và số thư mục con.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action cho Quy trình xử lý văn bản -->
+    <record id="action_van_ban_routing" model="ir.actions.act_window">
+        <field name="name">Quy trình xử lý</field>
+        <field name="res_model">van_ban.routing</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo quy trình xử lý văn bản
+            </p>
+        </field>
+    </record>
+
+    <!-- ==================== MENU ==================== -->
+    <!-- Menu Root - KHÔNG set action -->
+    <menuitem id="menu_quan_ly_van_ban_root" 
+              name="Quản Lý Văn Bản" 
+              sequence="10"
+              web_icon="quan_ly_van_ban,static/description/icon.png"/>
+    
+    <!-- Dashboard Menu - Gọi Client Action -->
+    <menuitem id="menu_document_dashboard" 
+              name="Dashboard" 
+              parent="menu_quan_ly_van_ban_root" 
+              sequence="0"
+              action="action_document_dashboard_client"/>
+    
+    <!-- Menu con cấp 1: Quản lý văn bản điện tử -->
+    <menuitem id="menu_quan_ly_van_ban_dien_tu" 
+              name="Quản lý văn bản điện tử" 
+              parent="menu_quan_ly_van_ban_root" 
+              sequence="10"/>
+    
+    <menuitem id="menu_van_ban_document" 
+              name="Tất cả văn bản" 
+              parent="menu_quan_ly_van_ban_dien_tu" 
+              sequence="10"
+              action="action_van_ban_document"/>
+    
+    <menuitem id="menu_van_ban_folder" 
+              name="Thư mục văn bản" 
+              parent="menu_quan_ly_van_ban_dien_tu" 
+              sequence="20"
+              action="action_van_ban_folder_main"/>
+    
+    <menuitem id="menu_van_ban_routing" 
+              name="Quy trình xử lý" 
+              parent="menu_quan_ly_van_ban_dien_tu" 
+              sequence="30"
+              action="action_van_ban_routing"/>
+    
+    <!-- Menu con cấp 1: Công văn -->
+    <menuitem id="menu_cong_van" 
+              name="Công văn" 
+              parent="menu_quan_ly_van_ban_root" 
+              sequence="20"/>
+    
+    <menuitem id="menu_van_ban_den" 
+              name="Văn bản đến" 
+              parent="menu_cong_van" 
+              sequence="10"
+              action="action_van_ban_den"/>
+    
+    <menuitem id="menu_van_ban_di" 
+              name="Văn bản đi" 
+              parent="menu_cong_van" 
+              sequence="20"
+              action="action_van_ban_di"/>
+    
+    <!-- Menu con cấp 1: Danh mục -->
+    <menuitem id="menu_danh_muc" 
+              name="Danh mục" 
+              parent="menu_quan_ly_van_ban_root" 
+              sequence="30"/>
+    
+    <menuitem id="menu_loai_van_ban" 
+              name="Loại văn bản" 
+              parent="menu_danh_muc" 
+              sequence="10"
+              action="action_loai_van_ban"/>
+</odoo>
