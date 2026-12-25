@@ -9,9 +9,12 @@
     'category': 'Human Resources',
     'version': '0.1',
     'license': 'LGPL-3',
-    'depends': ['base', 'hr', 'quan_ly_van_ban', 'quan_ly_khach_hang'],
+    'depends': ['base', 'hr', 'ttdn_security', 'quan_ly_van_ban', 'quan_ly_khach_hang'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/security.xml',
+        'security/ir.access.csv',
+        'data/sequence.xml',
+        'data/cron.xml',
         'views/don_vi.xml',
         'views/chuc_vu.xml',
         'views/nhan_vien.xml',
@@ -20,29 +23,17 @@
         'views/danh_sach_chung_chi_bang_cap.xml',
         'views/ho_so_dien_tu.xml',
         'views/iot_project_assignment.xml',
+        'views/hop_dong.xml',
         'views/dashboard.xml',  # Dashboard action
         'views/menu.xml',       # Menu
-        'views/dashboard_templates.xml',
+        'views/hr_extensions.xml',
+        'views/bang_luong.xml',
+        'views/danh_gia.xml',
+        'views/self_service.xml',
+        'views/nguoi_phu_thuoc.xml',
+        'report/phieu_luong_report.xml',
     ],
-    'models': [
-        'models/nhan_su_dashboard_helper.py',  # Thêm dòng này
-    ],
-    'controllers': [
-        'controllers/hr_dashboard.py',         # Thêm dòng này
-    ],
-    'qweb': [
-        'static/src/xml/dashboard.xml',  
-    ],
-    'assets': {
-        'web.assets_backend': [
-            'nhan_su/static/src/css/hr_dashboard.css',
-            'nhan_su/static/src/js/nhan_su_dashboard.js',  # Đã đổi tên file JS
-            'nhan_su/static/src/xml/dashboard.xml',  
-        ],
-        'web.assets_qweb': [
-            'nhan_su/static/src/xml/dashboard.xml',
-        ],
-    },
+    # Dashboard Nhân sự được vẽ lại bằng OWL trong module ttdn_theme (Odoo 20).
     'installable': True,
     'application': True,
 }

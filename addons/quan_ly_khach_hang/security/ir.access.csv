@@ -1,0 +1,67 @@
+id,name,model_id,group_id/id,operation,domain
+access_customer,qlkh.customer.user,qlkh.customer,base.group_user,r,"['|', ('nhan_vien_phu_trach_id', '=', False), ('nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_customer_system,qlkh.customer.system,qlkh.customer,base.group_system,crud,
+access_customer_sales,qlkh.customer.sales,qlkh.customer,ttdn_security.group_role_sales,crud,"['|', ('nhan_vien_phu_trach_id', '=', False), ('nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_customer_manager,qlkh.customer.manager,qlkh.customer,ttdn_security.group_role_manager,crud,
+access_customer_director,qlkh.customer.director,qlkh.customer,ttdn_security.group_role_director,r,
+access_customer_hr,qlkh.customer.hr,qlkh.customer,ttdn_security.group_role_hr,r,
+access_customer_auditor,qlkh.customer.auditor,qlkh.customer,ttdn_security.group_role_auditor,r,
+access_quotation,qlkh.quotation.user,qlkh.quotation,base.group_user,r,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_quotation_system,qlkh.quotation.system,qlkh.quotation,base.group_system,crud,
+access_quotation_sales,qlkh.quotation.sales,qlkh.quotation,ttdn_security.group_role_sales,crud,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_quotation_manager,qlkh.quotation.manager,qlkh.quotation,ttdn_security.group_role_manager,crud,
+access_quotation_director,qlkh.quotation.director,qlkh.quotation,ttdn_security.group_role_director,r,
+access_quotation_hr,qlkh.quotation.hr,qlkh.quotation,ttdn_security.group_role_hr,r,
+access_quotation_auditor,qlkh.quotation.auditor,qlkh.quotation,ttdn_security.group_role_auditor,r,
+access_contract,qlkh.contract.user,qlkh.contract,base.group_user,r,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_contract_system,qlkh.contract.system,qlkh.contract,base.group_system,crud,
+access_contract_sales,qlkh.contract.sales,qlkh.contract,ttdn_security.group_role_sales,crud,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_contract_manager,qlkh.contract.manager,qlkh.contract,ttdn_security.group_role_manager,crud,
+access_contract_director,qlkh.contract.director,qlkh.contract,ttdn_security.group_role_director,r,
+access_contract_hr,qlkh.contract.hr,qlkh.contract,ttdn_security.group_role_hr,r,
+access_contract_auditor,qlkh.contract.auditor,qlkh.contract,ttdn_security.group_role_auditor,r,
+access_customer_interaction,qlkh.customer_interaction.user,qlkh.customer_interaction,base.group_user,r,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_customer_interaction_system,qlkh.customer_interaction.system,qlkh.customer_interaction,base.group_system,crud,
+access_customer_interaction_sales,qlkh.customer_interaction.sales,qlkh.customer_interaction,ttdn_security.group_role_sales,crud,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_customer_interaction_manager,qlkh.customer_interaction.manager,qlkh.customer_interaction,ttdn_security.group_role_manager,crud,
+access_customer_interaction_director,qlkh.customer_interaction.director,qlkh.customer_interaction,ttdn_security.group_role_director,r,
+access_customer_interaction_hr,qlkh.customer_interaction.hr,qlkh.customer_interaction,ttdn_security.group_role_hr,r,
+access_customer_interaction_auditor,qlkh.customer_interaction.auditor,qlkh.customer_interaction,ttdn_security.group_role_auditor,r,
+access_appointment,qlkh.appointment.user,qlkh.appointment,base.group_user,r,"[('nhan_vien_id.user_id', '=', user.id)]"
+access_appointment_user,qlkh.appointment.director,qlkh.appointment,ttdn_security.group_role_director,r,
+access_appointment_system,qlkh.appointment.system,qlkh.appointment,base.group_system,crud,
+access_appointment_sales,qlkh.appointment.sales,qlkh.appointment,ttdn_security.group_role_sales,crud,"[('nhan_vien_id.user_id', '=', user.id)]"
+access_appointment_manager,qlkh.appointment.manager,qlkh.appointment,ttdn_security.group_role_manager,crud,
+access_appointment_hr,qlkh.appointment.hr,qlkh.appointment,ttdn_security.group_role_hr,r,
+access_appointment_auditor,qlkh.appointment.auditor,qlkh.appointment,ttdn_security.group_role_auditor,r,
+access_quotation_line,qlkh.quotation_line.user,qlkh.quotation.line,base.group_user,r,"[('quotation_id.customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_quotation_line_system,qlkh.quotation_line.system,qlkh.quotation.line,base.group_system,crud,
+access_quotation_line_sales,qlkh.quotation_line.sales,qlkh.quotation.line,ttdn_security.group_role_sales,crud,"[('quotation_id.customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_quotation_line_manager,qlkh.quotation_line.manager,qlkh.quotation.line,ttdn_security.group_role_manager,crud,
+access_quotation_line_director,qlkh.quotation_line.director,qlkh.quotation.line,ttdn_security.group_role_director,r,
+access_quotation_line_auditor,qlkh.quotation_line.auditor,qlkh.quotation.line,ttdn_security.group_role_auditor,r,
+access_contract_product,qlkh.contract_product.user,qlkh.contract_product,base.group_user,r,
+access_contract_product_system,qlkh.contract_product.system,qlkh.contract_product,base.group_system,crud,
+access_contract_product_sales,qlkh.contract_product.sales,qlkh.contract_product,ttdn_security.group_role_sales,crud,
+access_contract_product_manager,qlkh.contract_product.manager,qlkh.contract_product,ttdn_security.group_role_manager,crud,
+access_contract_product_director,qlkh.contract_product.director,qlkh.contract_product,ttdn_security.group_role_director,r,
+access_contract_product_auditor,qlkh.contract_product.auditor,qlkh.contract_product,ttdn_security.group_role_auditor,r,
+access_qlkh_lead_system,qlkh.lead.system,qlkh.lead,base.group_system,crud,
+access_qlkh_lead_sales,qlkh.lead.sales,qlkh.lead,ttdn_security.group_role_sales,crud,
+access_qlkh_lead_manager,qlkh.lead.manager,qlkh.lead,ttdn_security.group_role_manager,crud,
+access_qlkh_lead_director,qlkh.lead.director,qlkh.lead,ttdn_security.group_role_director,r,
+access_qlkh_lead_auditor,qlkh.lead.auditor,qlkh.lead,ttdn_security.group_role_auditor,r,
+access_qlkh_lead_user,qlkh.lead.user,qlkh.lead,base.group_user,r,"[('nhan_vien_phu_trach_id.user_id', '=', user.id)]"
+access_qlkh_ticket_system,qlkh.ticket.system,qlkh.ticket,base.group_system,crud,
+access_qlkh_ticket_sales,qlkh.ticket.sales,qlkh.ticket,ttdn_security.group_role_sales,crud,
+access_qlkh_ticket_manager,qlkh.ticket.manager,qlkh.ticket,ttdn_security.group_role_manager,crud,
+access_qlkh_ticket_director,qlkh.ticket.director,qlkh.ticket,ttdn_security.group_role_director,r,
+access_qlkh_ticket_auditor,qlkh.ticket.auditor,qlkh.ticket,ttdn_security.group_role_auditor,r,
+access_qlkh_ticket_user,qlkh.ticket.user,qlkh.ticket,base.group_user,r,"[('nhan_vien_id.user_id', '=', user.id)]"
+access_qlkh_hoa_don_system,qlkh.hoa_don.system,qlkh.hoa_don,base.group_system,crud,
+access_qlkh_hoa_don_sales,qlkh.hoa_don.sales,qlkh.hoa_don,ttdn_security.group_role_sales,crud,
+access_qlkh_hoa_don_manager,qlkh.hoa_don.manager,qlkh.hoa_don,ttdn_security.group_role_manager,crud,
+access_qlkh_hoa_don_payroll,qlkh.hoa_don.payroll,qlkh.hoa_don,ttdn_security.group_role_payroll,r,
+access_qlkh_hoa_don_director,qlkh.hoa_don.director,qlkh.hoa_don,ttdn_security.group_role_director,r,
+access_qlkh_hoa_don_auditor,qlkh.hoa_don.auditor,qlkh.hoa_don,ttdn_security.group_role_auditor,r,
+access_qlkh_hoa_don_user,qlkh.hoa_don.user,qlkh.hoa_don,base.group_user,r,"[('customer_id.nhan_vien_phu_trach_id.user_id', '=', user.id)]"

@@ -6,10 +6,14 @@
     'description': 'Module quản lý văn bản hỗ trợ OCR cho PDF và ảnh, lưu trữ đầy đủ',
     'author': 'FIT-DNU',
     'website': 'https://ttdn1501.aiotlabdnu.xyz/web',
-    'depends': ['base', 'quan_ly_khach_hang', 'mail'],
+    'depends': ['base', 'ttdn_security', 'quan_ly_khach_hang', 'mail'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/sequence.xml',
+        'data/cron.xml',
+        'wizard/van_ban_routing_wizard_views.xml',
+        'wizard/van_ban_destroy_wizard_views.xml',
+        'wizard/van_ban_pdf_wizard_views.xml',
         'views/van_ban_views.xml',
         'views/van_ban_folder.xml',
         'views/van_ban_folder_explorer.xml',
@@ -19,31 +23,11 @@
         'views/loai_van_ban.xml',
         'views/dashboard.xml',
         'views/menu.xml',
-        'views/dashboard_templates.xml',
+        'views/van_ban_delegation.xml',
+        'views/van_ban_lien_thong.xml',
+        'report/so_van_ban_report.xml',
     ],
-    'models': [
-        'models/models.py',
-        'models/van_ban_dashboard_helper.py',   # Đã đổi tên file Helper
-    ],
-    'controllers': [
-        'controllers/doc_dashboard.py',          # Đã đổi tên file Controller
-    ],
-    'qweb': [
-        'static/src/xml/document_dashboard.xml',
-    ],
-    'assets': {
-        'web.assets_backend': [
-            'quan_ly_van_ban/static/src/css/folder.css',
-            'quan_ly_van_ban/static/src/css/document_dashboard.css',  
-            'quan_ly_van_ban/static/src/js/folder_explorer.js',
-            'quan_ly_van_ban/static/src/js/van_ban_dashboard.js',   # Đã đổi tên file JS
-            'quan_ly_van_ban/static/src/xml/document_dashboard.xml',
-            'quan_ly_van_ban/static/src/xml/folder_explorer.xml',
-        ],
-        'web.assets_qweb': [
-            'quan_ly_van_ban/static/src/xml/document_dashboard.xml',
-        ],
-    },
+    # Dashboard Văn bản + Folder Explorer được vẽ lại bằng OWL trong module ttdn_theme (Odoo 20).
     'installable': True,
     'application': True,
     'license': 'LGPL-3',

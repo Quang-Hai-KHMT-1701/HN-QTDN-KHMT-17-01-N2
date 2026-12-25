@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nhan_su_danh_gia_list" model="ir.ui.view">
+        <field name="name">nhan_su.danh_gia.list</field>
+        <field name="model">nhan_su.danh_gia</field>
+        <field name="arch" type="xml">
+            <list decoration-success="xep_loai in ['a_plus', 'a']" decoration-danger="xep_loai == 'd'" decoration-muted="state == 'draft'" decoration-info="state == 'self_eval'" decoration-warning="state == 'manager_eval'">
+                <field name="name"/>
+                <field name="nhan_vien_id"/>
+                <field name="ky"/>
+                <field name="tong_diem"/>
+                <field name="xep_loai" widget="badge"/>
+                <field name="ket_qua"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_danh_gia_form" model="ir.ui.view">
+        <field name="name">nhan_su.danh_gia.form</field>
+        <field name="model">nhan_su.danh_gia</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_criteria" type="object" string="Nạp tiêu chí mặc định"
+                            class="btn-secondary" invisible="line_ids"/>
+                    <button name="action_self_eval" type="object" string="Gửi tự đánh giá" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_manager_eval" type="object" string="Chuyển quản lý" class="btn-primary"
+                            invisible="state != 'self_eval'"/>
+                    <button name="action_done" type="object" string="Hoàn tất" class="btn-success"
+                            invisible="state != 'manager_eval'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="ky"/>
+                        </group>
+                        <group>
+                            <field name="nam"/>
+                            <field name="thang" invisible="ky != 'thang'"/>
+                            <field name="quy" invisible="ky != 'quy'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="tong_diem"/>
+                            <field name="xep_loai" widget="badge"/>
+                        </group>
+                        <group>
+                            <field name="ket_qua"/>
+                            <field name="muc_thuong_phat"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="tieu_chi"/>
+                            <field name="trong_so"/>
+                            <field name="diem_tu"/>
+                            <field name="diem_quan_ly"/>
+                            <field name="diem_cuoi"/>
+                            <field name="ghi_chu"/>
+                        </list>
+                    </field>
+                    <field name="nhan_xet" placeholder="Nhận xét của quản lý..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_danh_gia_search" model="ir.ui.view">
+        <field name="name">nhan_su.danh_gia.search</field>
+        <field name="model">nhan_su.danh_gia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <filter name="done" string="Hoàn tất" domain="[('state', '=', 'done')]"/>
+                <filter name="open" string="Đang thực hiện" domain="[('state', '!=', 'done')]"/>
+                <filter name="excellent" string="Xuất sắc" domain="[('xep_loai', 'in', ['a_plus', 'a'])]"/>
+                <separator/>
+                <group>
+                    <filter name="group_nhan_vien" string="Nhân viên" context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                    <filter name="group_xep_loai" string="Xếp loại" context="{'group_by': 'xep_loai'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_danh_gia" model="ir.actions.act_window">
+        <field name="name">Đánh giá KPI</field>
+        <field name="res_model">nhan_su.danh_gia</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <menuitem id="menu_nhan_su_danh_gia" name="Đánh giá KPI" parent="menu_root"
+              action="action_nhan_su_danh_gia" sequence="9"/>
+</odoo>

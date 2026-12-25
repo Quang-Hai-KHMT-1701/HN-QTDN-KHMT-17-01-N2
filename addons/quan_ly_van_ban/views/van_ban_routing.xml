@@ -8,11 +8,13 @@
             <form>
                 <header>
                     <button name="action_set_in_progress" type="object" string="Đang xử lý" 
-                            class="btn-primary" attrs="{'invisible': [('stage', '!=', 'to_process')]}"/>
+                            class="btn-primary" invisible="stage != 'to_process'"/>
                     <button name="action_set_done" type="object" string="Hoàn tất" 
-                            class="btn-success" attrs="{'invisible': [('stage', '!=', 'in_progress')]}"/>
+                            class="btn-success" invisible="stage != 'in_progress'"/>
                     <button name="action_reject" type="object" string="Từ chối" 
-                            class="btn-danger" attrs="{'invisible': [('stage', 'in', ['done','rejected'])]}"/>
+                            class="btn-danger" invisible="stage in ['done', 'rejected']"/>
+                    <button name="%(quan_ly_van_ban.action_van_ban_routing_wizard)d" type="action" string="Ý kiến / Chuyển tiếp"
+                            class="btn-secondary"/>
                     <field name="stage" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -41,7 +43,7 @@
         <field name="name">van_ban.routing.tree</field>
         <field name="model">van_ban.routing</field>
         <field name="arch" type="xml">
-            <tree decoration-success="stage == 'done'"
+            <list decoration-success="stage == 'done'"
                   decoration-warning="stage == 'in_progress'"
                   decoration-danger="stage == 'rejected'">
                 <field name="name"/>
@@ -49,7 +51,7 @@
                 <field name="assigned_to"/>
                 <field name="stage"/>
                 <field name="date_deadline"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -67,7 +69,7 @@
                 <filter string="Hoàn tất" name="done" domain="[('stage','=','done')]"/>
                 <filter string="Từ chối" name="rejected" domain="[('stage','=','rejected')]"/>
                 <!-- ĐÃ SỬA: Bỏ filter quá hạn hoặc sử dụng đúng cú pháp -->
-                <filter string="Quá hạn" name="overdue" domain="[('date_deadline','&lt;',context_today),('stage','not in',['done','rejected'])]"/>
+                <filter string="Quá hạn" name="overdue" domain="[('date_deadline','&lt;',context_today().strftime('%Y-%m-%d')),('stage','not in',['done','rejected'])]"/>
             </search>
         </field>
     </record>

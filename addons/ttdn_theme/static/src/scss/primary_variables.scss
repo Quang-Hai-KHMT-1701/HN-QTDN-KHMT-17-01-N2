@@ -1,0 +1,55 @@
+// ============================================================
+// TTDN ERP - Bảng màu & kiểu chữ (variant A)
+// Nạp sau primary_variables.scss của web để ghi đè cuối cùng.
+// Lưu ý: gán biến Sass ở cấp cao nhất (không đặt trong @if) để giá trị
+// không bị giới hạn trong phạm vi khối điều kiện.
+// ============================================================
+
+$ttdn-navy: #1E3A5F;
+$ttdn-blue: #2563EB;
+$ttdn-green: #16A34A;
+$ttdn-is-dark: $o-webclient-color-scheme == dark;
+
+// Màu thương hiệu Odoo
+$o-community-color: $ttdn-navy;
+$o-enterprise-color: $ttdn-navy;
+$o-brand-odoo: $ttdn-navy;
+$o-brand-primary: $ttdn-blue;
+$o-action: $ttdn-blue;
+$o-enterprise-action-color: $ttdn-blue;
+$o-success: $ttdn-green;
+$o-info: #0EA5E9;
+$o-warning: #D97706;
+$o-danger: #DC2626;
+
+$o-main-link-color: #1D4ED8;
+$o-component-active-bg: mix($o-action, $o-gray-100, 20%);
+$o-component-active-border: $o-action;
+
+// Tương thích MuK Colors
+$mk_color_brand: $ttdn-navy;
+$mk_color_primary: $ttdn-blue;
+$mk_color_success: $o-success;
+$mk_color_info: $o-info;
+$mk_color_warning: $o-warning;
+$mk_color_danger: $o-danger;
+
+// Sidebar ứng dụng (MuK AppsBar)
+$mk-appbar-background: if($ttdn-is-dark, #1B1C1F, $ttdn-navy);
+$mk-appbar-color: if($ttdn-is-dark, #9AA0A6, #CBD5E1);
+$mk-appbar-active: $ttdn-blue;
+$mk-appbar-hover: rgba(255, 255, 255, if($ttdn-is-dark, 0.06, 0.08));
+$mk-appbar-border: rgba(255, 255, 255, if($ttdn-is-dark, 0.06, 0.08));
+
+// Navbar trên cùng
+$o-navbar-background: if($ttdn-is-dark, #292A2D, #FFFFFF);
+$o-navbar-entry-color: if($ttdn-is-dark, #E8EAED, #0F172A);
+$o-navbar-entry-color--hover: if($ttdn-is-dark, #FFFFFF, $ttdn-navy);
+$o-navbar-entry-bg--hover: if($ttdn-is-dark, rgba(255, 255, 255, 0.08), #F1F5F9);
+$o-navbar-entry-color--active: if($ttdn-is-dark, #FFFFFF, $ttdn-navy);
+$o-navbar-entry-bg--active: if($ttdn-is-dark, rgba(255, 255, 255, 0.12), #E8EEF6);
+$o-navbar-brand-color: if($ttdn-is-dark, #E8EAED, $ttdn-navy);
+
+// Font: Be Vietnam Pro cho tiêu đề, Noto Sans cho nội dung
+$o-font-family-sans-serif: o-add-unicode-support-font(("Noto Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif));
+$o-headings-font-family: o-add-unicode-support-font(("Be Vietnam Pro", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif));

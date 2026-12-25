@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nhan_su_nguoi_phu_thuoc_list" model="ir.ui.view">
+        <field name="name">nhan_su.nguoi_phu_thuoc.list</field>
+        <field name="model">nhan_su.nguoi_phu_thuoc</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not dang_hieu_luc">
+                <field name="nhan_vien_id"/>
+                <field name="ho_ten"/>
+                <field name="quan_he"/>
+                <field name="ngay_sinh"/>
+                <field name="ma_so_thue"/>
+                <field name="tu_ngay"/>
+                <field name="den_ngay"/>
+                <field name="dang_hieu_luc"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_nguoi_phu_thuoc_form" model="ir.ui.view">
+        <field name="name">nhan_su.nguoi_phu_thuoc.form</field>
+        <field name="model">nhan_su.nguoi_phu_thuoc</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="ho_ten"/>
+                            <field name="quan_he"/>
+                            <field name="ngay_sinh"/>
+                        </group>
+                        <group>
+                            <field name="ma_so_thue"/>
+                            <field name="tu_ngay"/>
+                            <field name="den_ngay"/>
+                            <field name="active"/>
+                            <field name="dang_hieu_luc"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_nguoi_phu_thuoc_search" model="ir.ui.view">
+        <field name="name">nhan_su.nguoi_phu_thuoc.search</field>
+        <field name="model">nhan_su.nguoi_phu_thuoc</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <field name="ho_ten"/>
+                <filter name="hieu_luc" string="Đang hoạt động" domain="[('active', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_nhan_vien" string="Nhân viên" context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_quan_he" string="Quan hệ" context="{'group_by': 'quan_he'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_nguoi_phu_thuoc" model="ir.actions.act_window">
+        <field name="name">Người phụ thuộc</field>
+        <field name="res_model">nhan_su.nguoi_phu_thuoc</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_nhan_su_nguoi_phu_thuoc" name="Người phụ thuộc"
+              parent="menu_nhan_su_bang_luong" action="action_nhan_su_nguoi_phu_thuoc" sequence="2"/>
+</odoo>

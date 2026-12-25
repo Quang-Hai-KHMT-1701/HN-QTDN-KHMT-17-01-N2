@@ -7,6 +7,7 @@ class VanBanDen(models.Model):
     _description = 'Bảng chứa thông tin văn bản đến'
     _rec_name = 'ten_van_ban'
     _order = 'ngay_den DESC'
+    _inherit = ['ttdn.audit.mixin']
 
     document_id = fields.Many2one('van_ban.document', string='Văn bản gốc', required=True, ondelete='cascade')
 

@@ -53,3 +53,38 @@ class VanBanRouting(models.Model):
                 rec.document_id.write({
                     'status': 'draft'
                 })
+
+    @api.model
+    def _cron_check_overdue_routing(self):
+        """Nhắc việc các luồng xử lý quá hạn (chạy hằng ngày)."""
+        today = fields.Date.today()
+        overdue = self.search([
+            ('stage', 'in', ['to_process', 'in_progress']),
+            ('date_deadline', '!=', False),
+            ('date_deadline', '<', today),
+        ])
+        for routing in overdue:
+            routing._notify_overdue()
+
+    def _notify_overdue(self):
+        self.ensure_one()
+        user = self.assigned_to.user_id
+        if not user or not self.document_id:
+            return
+        Activity = self.env['mail.activity']
+        existing = Activity.search([
+            ('res_model', '=', 'van_ban.document'),
+            ('res_id', '=', self.document_id.id),
+            ('user_id', '=', user.id),
+            ('summary', '=', 'Văn bản quá hạn xử lý'),
+        ], limit=1)
+        if existing:
+            return
+        activity_type = self.env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
+        if activity_type:
+            self.document_id.activity_schedule(
+                act_type_xmlid='mail.mail_activity_data_todo',
+                user_id=user.id,
+                summary='Văn bản quá hạn xử lý',
+                note=f'Luồng xử lý "{self.name}" quá hạn từ {self.date_deadline}.',
+            )

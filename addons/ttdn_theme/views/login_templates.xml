@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Trang đăng nhập thương hiệu: cột giới thiệu + cột form -->
+    <template id="login_layout" inherit_id="web.login_layout">
+        <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]/.." position="replace">
+            <div class="ttdn-login">
+                <section class="ttdn-login-brand" aria-label="Giới thiệu TTDN ERP">
+                    <div class="ttdn-login-brand-top">
+                        <div class="ttdn-brand-row">
+                            <div class="ttdn-brand-mark" aria-hidden="true">DN</div>
+                            <div>
+                                <div class="ttdn-brand-name">TTDN ERP</div>
+                                <div class="ttdn-brand-sub">Trường Đại học Đại Nam</div>
+                            </div>
+                        </div>
+                        <h1>Nền tảng ERP thực hành cho doanh nghiệp</h1>
+                        <p>Quản lý văn bản, khách hàng và nhân sự trong một hệ thống Odoo 20 duy nhất.</p>
+                        <ul class="ttdn-login-features">
+                            <li><span class="ttdn-tick">✓</span> Văn thư điện tử: sổ văn bản, duyệt nhiều cấp, ký số, liên thông</li>
+                            <li><span class="ttdn-tick">✓</span> CRM: pipeline cơ hội, báo giá, hợp đồng, ticket, hóa đơn</li>
+                            <li><span class="ttdn-tick">✓</span> Nhân sự &amp; lương: hợp đồng, chấm công, phiếu lương, KPI</li>
+                            <li><span class="ttdn-tick">✓</span> Phân quyền theo vai trò, nhật ký kiểm toán đầy đủ</li>
+                        </ul>
+                    </div>
+                    <footer>Odoo 20 Community · TTDN ERP</footer>
+                </section>
+
+                <section class="ttdn-login-form" aria-label="Đăng nhập">
+                    <div class="ttdn-login-card">
+                        <div class="ttdn-login-brand-row">
+                            <div class="ttdn-brand-mark ttdn-brand-mark-sm" aria-hidden="true">DN</div>
+                            <div>
+                                <div class="ttdn-brand-name">TTDN ERP</div>
+                                <div class="ttdn-brand-sub">Đại học Đại Nam</div>
+                            </div>
+                        </div>
+                        <t t-out="0"/>
+                        <p class="ttdn-login-note">Tài khoản quản trị mặc định: <b>admin</b></p>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Việt hóa các trường của form đăng nhập -->
+    <template id="login_form_vi" inherit_id="web.login">
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Nhập email hoặc tên đăng nhập</attribute>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="placeholder">Nhập mật khẩu</attribute>
+        </xpath>
+    </template>
+
+</odoo>

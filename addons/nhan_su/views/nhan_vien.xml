@@ -10,8 +10,11 @@
                 <form>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
-                                <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                            <button name="action_archive" type="object" class="oe_stat_button" icon="fa-archive"
+                                    invisible="not active">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Lưu trữ</span>
+                                </div>
                             </button>
                         </div>
                         <div class="oe_title">
@@ -49,37 +52,37 @@
                                         <field name="so_hop_dong" readonly="1"/>
                                         <field name="so_van_ban_xu_ly" readonly="1"/>
                                     </group>
-                                    <group string="KPI">
+                                    <group string="KPI" groups="ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director">
                                         <field name="diem_kpi" readonly="1"/>
                                         <field name="muc_tieu_doanh_so" readonly="1"/>
                                         <field name="tien_do_kpi" readonly="1"/>
                                     </group>
                                 </group>
-                                <field name="ghi_chu_nhan_su" readonly="1" nolabel="1"/>
+                                <field name="ghi_chu_nhan_su" readonly="1" nolabel="1" groups="ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director"/>
                             </page>
                             <page string="Lịch sử công tác">
-                                <field name="lich_su_cong_tac_ids" widget="one2many" mode="tree">
-                                    <tree>
+                                <field name="lich_su_cong_tac_ids" mode="list">
+                                    <list>
                                         <field name="chuc_vu_id"/>
                                         <field name="don_vi_id"/>
                                         <field name="loai_chuc_vu"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                             <page string="Chứng chỉ &amp; Bằng cấp">
-                                <field name="danh_sach_chung_chi_bang_cap_ids" widget="one2many" mode="tree">
-                                    <tree>
+                                <field name="danh_sach_chung_chi_bang_cap_ids" mode="list">
+                                    <list>
                                         <field name="chung_chi_bang_cap_id"/>
                                         <field name="ghi_chu"/>
                                         <field name="ma_dinh_danh"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                             <page string="Hồ sơ điện tử">
-                                <field name="ho_so_dien_tu_ids" mode="kanban" add-label="Thêm hồ sơ" colspan="2" context="{'default_nhan_vien_id': active_id}">
+                                <field name="ho_so_dien_tu_ids" mode="kanban" add-label="Thêm hồ sơ" colspan="2" context="{'default_nhan_vien_id': id}">
                                     <kanban>
                                         <templates>
-                                            <t t-name="kanban-box">
+                                            <t t-name="card">
                                                 <div class="oe_kanban_global_click o_hr_ho_so_card" style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                                                     <div style="font-weight: 600; margin-bottom: 6px;">
                                                         <field name="ho_so"/>
@@ -133,13 +136,13 @@
             <field name="model">hr.employee</field>
             <field name="priority">1</field>
             <field name="arch" type="xml">
-                <tree>
+                <list decoration-muted="not active">
                     <field name="ho_va_ten"/>
                     <field name="ma_dinh_danh"/>
                     <field name="don_vi_id"/>
                     <field name="work_email"/>
                     <field name="tuoi"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -160,15 +163,11 @@
                     <field name="work_phone"/>
                     <field name="so_hop_dong"/>
                     <field name="so_bao_gia"/>
-                    <field name="diem_kpi"/>
+                    <field name="diem_kpi" groups="ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director"/>
                     <field name="active"/>
 
-                    <group>
-                        <field name="don_vi_id" widget="kanban"/>
-                    </group>
-
                     <templates>
-                        <t t-name="kanban-box">
+                        <t t-name="card">
                             <div class="oe_kanban_global_click" style="background: #fff; border: 1px solid #f3f4f6; border-radius: 12px; margin-bottom: 12px; width: 100%; position: relative;">
                                 <div class="badge-ribbon">
                                     <i class="fa fa-star"/> Mới
@@ -176,15 +175,7 @@
 
                                 <div style="display: flex; padding: 16px 16px 0 16px; align-items: flex-start;">
                                     <div class="o_kanban_image" style="width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid #f1f5f9; flex-shrink: 0; margin-right: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-                                        <t t-if="record.image_1920.raw_value">
-                                            <img t-att-src="kanban_image('hr.employee', 'image_1920', record.id.raw_value)" 
-                                                 alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;"/>
-                                        </t>
-                                        <t t-else="">
-                                            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #e0e7ff, #c7d2fe); display: flex; align-items: center; justify-content: center; color: #4f46e5; font-weight: bold; font-size: 28px;">
-                                                <t t-esc="record.ho_va_ten.raw_value ? record.ho_va_ten.raw_value[0] : 'N'"/>
-                                            </div>
-                                        </t>
+                                        <field name="image_1920" widget="image" options="{'zoom': true}" class="o_kanban_image_full"/>
                                     </div>
                                     
                                     <div style="flex: 1;">
@@ -211,7 +202,7 @@
                                         <div class="value" style="font-weight: 700; color: #1f2937;"><field name="so_bao_gia"/></div>
                                         <div class="label" style="color: #9ca3af; text-transform: uppercase; font-size: 10px;">Báo giá</div>
                                     </div>
-                                    <div class="stat-badge" style="flex: 1;">
+                                    <div class="stat-badge" style="flex: 1;" groups="ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director">
                                         <div class="value" style="font-weight: 700; color: #1f2937;">
                                             <field name="diem_kpi"/>%
                                         </div>
@@ -259,7 +250,7 @@
         <record id="action_nhan_vien" model="ir.actions.act_window">
             <field name="name">Nhân viên</field>
             <field name="res_model">hr.employee</field>
-            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_mode">kanban,list,form</field>
             <field name="view_id" ref="view_nhan_vien_kanban"/>
             <field name="search_view_id" ref="nhan_vien_search"/>
             <field name="limit">20</field>

@@ -11,17 +11,39 @@
                 <field name="file_type" invisible="1"/>
                 <field name="total_pages" invisible="1"/>
                 <field name="preview_html" invisible="1"/>
+                <field name="can_approve" invisible="1"/>
 
                 <header>
                     <button name="action_scan_ocr" type="object" string="Quét OCR" 
                             class="btn-primary" 
-                            attrs="{'invisible': [('ocr_status', 'in', ['processing','completed'])]}"/>
+                            invisible="ocr_status in ['processing', 'completed']"/>
                     <button name="action_download_ocr_text" type="object" string="Tải OCR" 
                             class="btn-secondary"
-                            attrs="{'invisible': [('ocr_text', '=', False)]}"/>
+                            invisible="not ocr_text"/>
                     <button name="action_view_ocr" type="object" string="Xem nội dung OCR" 
                             class="btn-info"
-                            attrs="{'invisible': [('ocr_text', '=', False)]}"/>
+                            invisible="not ocr_text"/>
+                    <button name="action_submit_approval" type="object" string="Gửi duyệt"
+                            class="btn-primary" invisible="status != 'draft'"/>
+                    <button name="action_approve" type="object" string="Duyệt"
+                            class="btn-success" invisible="status != 'to_approve' or not can_approve"/>
+                    <button name="action_reject" type="object" string="Từ chối"
+                            class="btn-danger" invisible="status != 'to_approve' or not can_approve"/>
+                    <button name="action_recall_approval" type="object" string="Thu hồi"
+                            invisible="status != 'to_approve'"/>
+                    <button name="action_publish" type="object" string="Phát hành"
+                            class="btn-primary" invisible="status != 'approved'"/>
+                    <button name="action_archive_document" type="object" string="Lưu trữ"
+                            invisible="status not in ['approved', 'published']"/>
+                    <button name="action_send_lien_thong" type="object" string="Gửi liên thông"
+                            class="btn-secondary" invisible="status not in ['approved', 'published']"/>
+                    <button name="%(quan_ly_van_ban.action_van_ban_pdf_wizard)d" type="action" string="Công cụ PDF"
+                            class="btn-secondary" invisible="not file"
+                            context="{'default_document_id': id}"/>
+                    <button name="action_restore_document" type="object" string="Khôi phục"
+                            invisible="status != 'archived' or is_destroyed"/>
+                    <button name="action_open_destroy_wizard" type="object" string="Tiêu hủy"
+                            class="btn-danger" invisible="status != 'archived' or is_destroyed"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -49,13 +71,47 @@
                         </group>
                     </group>
                     
+                    <group name="the_thuc" string="Thể thức văn bản (NĐ 30/2020)">
+                        <group>
+                            <field name="so_ky_hieu"/>
+                            <field name="ky_hieu"/>
+                            <field name="nam_ban_hanh"/>
+                            <field name="ngay_ban_hanh"/>
+                            <field name="nguoi_ky"/>
+                            <field name="co_quan_ban_hanh"/>
+                        </group>
+                        <group>
+                            <field name="do_mat" widget="badge"/>
+                            <field name="do_khan" widget="badge"/>
+                            <field name="ban_loai"/>
+                        </group>
+                    </group>
+                    
+                    <group name="noi_dung_van_ban" string="Nội dung">
+                        <field name="trich_yeu" placeholder="Trích yếu nội dung văn bản..."/>
+                        <field name="noi_nhan" placeholder="Nơi nhận..."/>
+                    </group>
+
+                    <group name="luu_tru" string="Lưu trữ">
+                        <group>
+                            <field name="retention_years"/>
+                            <field name="retention_end_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="is_destroyed" readonly="1"/>
+                            <field name="destroy_date" readonly="1" invisible="not is_destroyed"/>
+                            <field name="destroy_reason" readonly="1" invisible="not is_destroyed"/>
+                        </group>
+                    </group>
+
                     <group name="file_info" string="Thông tin file">
                         <field name="file" filename="file_name"/>
                         <field name="file_name" invisible="1"/>
                         <field name="file_size" widget="integer" string="Dung lượng (bytes)"/>
                         <field name="file_type"/>
+                        <field name="qr_code" widget="image"/>
                         <field name="total_pages" string="Số trang" 
-                               attrs="{'invisible': [('file_type', '!=', 'pdf')]}"/>
+                               invisible="file_type != 'pdf'"/>
                     </group>
                     
                     <notebook>
@@ -68,34 +124,34 @@
                         
                         <page string="Nội dung OCR" name="ocr_content">
                             <div class="alert alert-success" role="alert" 
-                                attrs="{'invisible': [('ocr_status', '!=', 'completed')]}">
+                                invisible="ocr_status != 'completed'">
                                 <i class="fa fa-check-circle"/> Đã quét OCR thành công!
                             </div>
                             <div class="alert alert-warning" role="alert" 
-                                attrs="{'invisible': [('ocr_status', '!=', 'processing')]}">
+                                invisible="ocr_status != 'processing'">
                                 <i class="fa fa-spinner fa-spin"/> Đang quét OCR, vui lòng chờ...
                             </div>
                             <field name="ocr_text" nolabel="1" 
                                 placeholder="Nội dung quét từ văn bản..."
-                                attrs="{'invisible': [('ocr_status', 'in', ['not_started', 'processing'])]}"/>
+                                invisible="ocr_status in ['not_started', 'processing']"/>
                             <div class="alert alert-info" role="alert" 
-                                attrs="{'invisible': [('ocr_status', '!=', 'not_started')]}">
+                                invisible="ocr_status != 'not_started'">
                                 <i class="fa fa-info-circle"/> Chưa quét OCR. Nhấn nút "Quét OCR" để bắt đầu.
                             </div>
                             <div class="alert alert-danger" role="alert" 
-                                attrs="{'invisible': [('ocr_status', '!=', 'failed')]}">
+                                invisible="ocr_status != 'failed'">
                                 <i class="fa fa-exclamation-triangle"/> Quét OCR thất bại. Vui lòng thử lại.
                             </div>
                         </page>
                         
                         <page string="File đính kèm" name="attachments">
                             <field name="attachment_ids">
-                                <tree string="File đính kèm">
+                                <list string="File đính kèm">
                                     <field name="name"/>
                                     <field name="mimetype"/>
                                     <field name="file_size" widget="integer"/>
                                     <field name="create_date"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         
@@ -107,15 +163,19 @@
                         </page>
 
                         <page string="Phê duyệt" name="approval">
-                            <field name="approval_ids">
-                                <tree string="Lịch sử phê duyệt">
-                                    <field name="approve_date"/>
-                                    <field name="approver_id"/>
-                                    <field name="approver_user_id"/>
-                                    <field name="status"/>
+                            <group>
+                                <field name="approval_level" readonly="1"/>
+                            </group>
+                            <field name="approval_ids" readonly="status in ['approved', 'published', 'archived']">
+                                <list string="Các cấp phê duyệt" editable="bottom">
                                     <field name="level"/>
+                                    <field name="approver_id" options="{'no_create': True}"/>
+                                    <field name="approver_user_id" options="{'no_create': True}"/>
+                                    <field name="delegate_user_id" options="{'no_create': True}"/>
+                                    <field name="approve_date"/>
+                                    <field name="status"/>
                                     <field name="comment"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         
@@ -147,13 +207,8 @@
                 <field name="status"/>
                 <field name="folder_id"/>
                 
-                <!-- Nhóm cột theo trạng thái -->
-                <group>
-                    <field name="status" widget="kanban"/>
-                </group>
-
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click" t-att-data-status="record.status.raw_value"
                              style="background: #fff; margin-bottom: 12px; width: 100%; position: relative; border-radius: 8px;">
                             
@@ -212,6 +267,9 @@
                                     <t t-if="record.status.raw_value == 'approved'">
                                         <span class="badge-status-approved"><i class="fa fa-check-circle"/> Đã duyệt</span>
                                     </t>
+                                    <t t-if="record.status.raw_value == 'published'">
+                                        <span class="badge-status-approved"><i class="fa fa-send"/> Đã phát hành</span>
+                                    </t>
                                     <t t-if="record.status.raw_value == 'archived'">
                                         <span class="badge-status-archived"><i class="fa fa-archive"/> Đã hủy</span>
                                     </t>
@@ -229,9 +287,9 @@
         <field name="name">van.ban.tree</field>
         <field name="model">van_ban.document</field>
         <field name="arch" type="xml">
-            <tree string="Văn bản" decoration-success="ocr_status == 'completed'"
-                  decoration-warning="ocr_status == 'processing'"
-                  decoration-danger="ocr_status == 'failed'">
+            <list string="Văn bản" decoration-success="ocr_status == 'completed' or status == 'approved'"
+                  decoration-warning="ocr_status == 'processing' or status == 'to_approve'"
+                  decoration-danger="ocr_status == 'failed' or status == 'archived'" decoration-muted="status == 'draft'" decoration-info="status == 'published'">
                 <field name="code" string="Mã"/>
                 <field name="name" string="Tiêu đề"/>
                 <field name="loai_van_ban_id" string="Loại"/>
@@ -242,7 +300,7 @@
                 <field name="ocr_status" string="OCR" widget="badge"/>
                 <field name="status" string="Trạng thái"/>
                 <field name="date" string="Ngày"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -253,8 +311,12 @@
             <search>
                 <field name="name" string="Tiêu đề"/>
                 <field name="code" string="Mã văn bản"/>
+                <field name="so_ky_hieu" string="Số/Ký hiệu"/>
+                <field name="ocr_text" string="Nội dung OCR"/>
                 <field name="loai_van_ban_id"/>
                 <field name="folder_id"/>
+                <field name="nhan_vien_id"/>
+                <field name="do_mat"/>
                 <filter string="Có OCR" name="has_ocr" 
                         domain="[('ocr_text','!=',False)]"/>
                 <filter string="Chưa OCR" name="no_ocr" 
@@ -263,12 +325,16 @@
                         domain="[('file_type','=', 'pdf')]"/>
                 <filter string="Hình ảnh" name="is_image" 
                         domain="[('file_type','in', ['jpg','png','jpeg','bmp'])]"/>
+                <filter string="Mật / Tối mật" name="is_secret" 
+                        domain="[('do_mat', 'in', ['mat', 'toi_mat', 'tuyet_mat'])]"/>
                 
                 <separator/>
                 <filter name="group_by_loai_van_ban" string="Loại văn bản" 
                         context="{'group_by': 'loai_van_ban_id'}"/>
                 <filter name="group_by_status" string="Trạng thái" 
                         context="{'group_by': 'status'}"/>
+                <filter name="group_by_do_mat" string="Độ mật" 
+                        context="{'group_by': 'do_mat'}"/>
                 <filter name="group_by_customer" string="Khách hàng" 
                         context="{'group_by': 'customer_id'}"/>
             </search>
@@ -280,7 +346,7 @@
         <field name="name">Tất cả văn bản</field>
         <field name="res_model">van_ban.document</field>
         <!-- Đảm bảo Kanban đứng đầu -->
-        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
         <field name="view_id" ref="view_van_ban_kanban"/>
         <field name="search_view_id" ref="van_ban_search"/>
         <!-- DÒNG QUAN TRỌNG NHẤT: Ép Odoo nhóm cột ngay khi mở trang -->

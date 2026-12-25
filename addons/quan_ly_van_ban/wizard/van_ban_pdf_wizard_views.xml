@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_van_ban_pdf_wizard_form" model="ir.ui.view">
+        <field name="name">van_ban.pdf.wizard.form</field>
+        <field name="model">van_ban.pdf.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Công cụ PDF">
+                <group>
+                    <field name="operation" widget="radio"/>
+                    <field name="document_ids" widget="many2many_tags" invisible="operation != 'merge'"
+                           required="operation == 'merge'"/>
+                    <field name="document_id" invisible="operation == 'merge'"
+                           required="operation != 'merge'"/>
+                    <label for="page_from" invisible="operation in ('merge',)"/>
+                    <div class="o_row" invisible="operation == 'merge'">
+                        <field name="page_from" class="oe_inline"/>
+                        <span>đến</span>
+                        <field name="page_to" class="oe_inline"/>
+                    </div>
+                    <field name="rotation" invisible="operation != 'rotate'"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Thực hiện" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_van_ban_pdf_wizard" model="ir.actions.act_window">
+        <field name="name">Công cụ PDF</field>
+        <field name="res_model">van_ban.pdf.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

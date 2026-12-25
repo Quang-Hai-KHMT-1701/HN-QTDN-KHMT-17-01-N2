@@ -23,7 +23,7 @@ class VanBanPreviewController(http.Controller):
             return request.not_found()
         
         try:
-            file_content = base64.b64decode(doc.file)
+            file_content = bytes(doc.file)
         except Exception as e:
             return request.not_found()
 
@@ -67,7 +67,7 @@ class VanBanPreviewController(http.Controller):
             from PIL import Image
             import io
             
-            file_content = base64.b64decode(doc.file)
+            file_content = bytes(doc.file)
             image = Image.open(io.BytesIO(file_content))
             
             # Tạo thumbnail

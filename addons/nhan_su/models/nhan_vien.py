@@ -2,8 +2,6 @@ import logging
 import os
 import sys
 
-from numpy import record
-
 from odoo import models, fields, api
 from datetime import date
 from odoo.exceptions import ValidationError
@@ -11,7 +9,8 @@ from odoo.exceptions import ValidationError
 _logger = logging.getLogger(__name__)
 
 class NhanVien(models.Model):
-    _inherit = 'hr.employee'  # Kế thừa từ model chuẩn Odoo
+    _name = 'hr.employee'
+    _inherit = ['hr.employee', 'ttdn.audit.mixin']  # Kế thừa từ model chuẩn Odoo
     _description = 'Bảng chứa thông tin nhân viên mở rộng'
 
     ma_dinh_danh = fields.Char("Mã định danh", required=False)
@@ -26,10 +25,10 @@ class NhanVien(models.Model):
     so_bao_gia = fields.Integer('Số báo giá', compute='_compute_quan_ly_khach_hang', store=False)
     so_hop_dong = fields.Integer('Số hợp đồng', compute='_compute_quan_ly_khach_hang', store=False)
     so_van_ban_xu_ly = fields.Integer('Số văn bản xử lý', compute='_compute_quan_ly_khach_hang', store=False)
-    diem_kpi = fields.Float('Điểm KPI', compute='_compute_quan_ly_khach_hang', store=False)
-    muc_tieu_doanh_so = fields.Float('Mục tiêu doanh số', compute='_compute_quan_ly_khach_hang', store=False)
-    tien_do_kpi = fields.Float('Tiến độ KPI', compute='_compute_quan_ly_khach_hang', store=False)
-    ghi_chu_nhan_su = fields.Text('Ghi chú nhân sự', compute='_compute_quan_ly_khach_hang', store=False)
+    diem_kpi = fields.Float('Điểm KPI', compute='_compute_kpi_nhan_su', store=False, groups='ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director')
+    muc_tieu_doanh_so = fields.Float('Mục tiêu doanh số', compute='_compute_kpi_nhan_su', store=False, groups='ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director')
+    tien_do_kpi = fields.Float('Tiến độ KPI', compute='_compute_kpi_nhan_su', store=False, groups='ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director')
+    ghi_chu_nhan_su = fields.Text('Ghi chú nhân sự', compute='_compute_kpi_nhan_su', store=False, groups='ttdn_security.group_role_hr,ttdn_security.group_role_manager,ttdn_security.group_role_director')
     lich_su_cong_tac_ids = fields.One2many('lich_su_cong_tac', 'nhan_vien_id', string='Lịch sử công tác')
     danh_sach_chung_chi_bang_cap_ids = fields.One2many('danh_sach_chung_chi_bang_cap', 'nhan_vien_id', string='Danh sách chứng chỉ bằng cấp')
     document_ids = fields.One2many(
@@ -43,6 +42,13 @@ class NhanVien(models.Model):
         string='Hồ sơ điện tử'
     )
     chuc_vu_id = fields.Many2one('chuc_vu', string='Chức vụ', ondelete='set null')
+    hop_dong_ids = fields.One2many('nhan_su.hop_dong', 'nhan_vien_id', string='Hợp đồng lao động')
+    hop_dong_count = fields.Integer('Hợp đồng lao động', compute='_compute_hop_dong_count')
+
+    @api.depends('hop_dong_ids')
+    def _compute_hop_dong_count(self):
+        for record in self:
+            record.hop_dong_count = len(record.hop_dong_ids)
 
     @api.model
     def _get_employee_domain_exclude_admin(self):
@@ -53,13 +59,13 @@ class NhanVien(models.Model):
         return []
 
     @api.model
-    def search(self, args, offset=0, limit=None, order=None, count=False):
+    def search(self, args, offset=0, limit=None, order=None):
         """Override search to automatically exclude admin user"""
         # Thêm domain để bỏ qua admin user
         admin_domain = self._get_employee_domain_exclude_admin()
         if admin_domain:
             args = args + admin_domain
-        return super().search(args, offset=offset, limit=limit, order=order, count=count)
+        return super().search(args, offset=offset, limit=limit, order=order)
 
     @api.depends("ho_ten_dem", "ten")
     def _compute_ho_va_ten(self):
@@ -108,6 +114,12 @@ class NhanVien(models.Model):
                 ('customer_id', 'in', customers.ids)
             ])
             record.so_van_ban_xu_ly = len(docs)
+
+    @api.depends('so_hop_dong', 'so_bao_gia', 'so_khach_hang_phu_trach', 'so_van_ban_xu_ly')
+    def _compute_kpi_nhan_su(self):
+        # Tách riêng khỏi _compute_quan_ly_khach_hang vì các trường KPI bị giới hạn
+        # theo nhóm quyền: người dùng không có quyền không được chạm vào các trường này.
+        for record in self:
             record.diem_kpi = record.so_hop_dong * 10.0 + record.so_bao_gia * 2.0
             record.muc_tieu_doanh_so = record.so_hop_dong * 1000000.0 + record.so_khach_hang_phu_trach * 500000.0
             record.tien_do_kpi = record.diem_kpi * 100.0 if record.diem_kpi else 0.0
@@ -120,18 +132,15 @@ class NhanVien(models.Model):
 
     @api.model
     def default_get(self, fields_list):
-        """Đảm bảo name luôn có giá trị khi form khởi tạo"""
+        """Gợi ý name từ ho_ten_dem/ten khi form khởi tạo, không đè tên đã có."""
         res = super().default_get(fields_list)
-        # Nếu chưa có name, tạo từ ho_ten_dem và ten
-        if 'name' not in fields_list or not res.get('name'):
+        if 'name' in fields_list and not res.get('name'):
             ho_ten_dem = res.get('ho_ten_dem', '')
             ten = res.get('ten', '')
             if ho_ten_dem and ten:
                 res['name'] = f"{ho_ten_dem} {ten}"
             elif ten:
                 res['name'] = ten
-            else:
-                res['name'] = "Nhân viên mới"
         return res
 
     @api.model_create_multi

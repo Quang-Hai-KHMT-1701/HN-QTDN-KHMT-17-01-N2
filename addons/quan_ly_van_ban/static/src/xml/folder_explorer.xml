@@ -31,7 +31,7 @@
     <div t-name="FolderItem">
         <div class="col-md-2 col-sm-3 col-xs-4">
             <div class="oe_kanban_global_click oe_kanban_folder_item" 
-                 data-folder-id="<t t-esc="folder.id"/>"
+                 data-folder-id="<t t-out="folder.id"/>"
                  style="cursor: pointer; text-align: center; padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; margin: 5px; background: white; transition: all 0.3s;">
                 <div class="o_kanban_image">
                     <i class="fa fa-folder-open-o" 
@@ -39,11 +39,11 @@
                 </div>
                 <div class="oe_kanban_details">
                     <strong class="o_kanban_record_title" style="font-size: 14px; word-wrap: break-word;">
-                        <t t-esc="folder.name"/>
+                        <t t-out="folder.name"/>
                     </strong>
                     <div class="text-muted" style="font-size: 12px;">
                         <i class="fa fa-file-text-o"/> 
-                        <t t-esc="folder.document_count || 0"/> văn bản
+                        <t t-out="folder.document_count || 0"/> văn bản
                     </div>
                 </div>
             </div>
@@ -59,12 +59,12 @@
                        style="font-size: 48px;"/>
                 </div>
                 <div class="mt-2">
-                    <strong><t t-esc="doc.name"/></strong>
+                    <strong><t t-out="doc.name"/></strong>
                     <div class="text-muted small">
-                        <t t-esc="doc.code"/>
+                        <t t-out="doc.code"/>
                     </div>
                     <div class="text-muted small">
-                        <i class="fa fa-calendar"/> <t t-esc="doc.date"/>
+                        <i class="fa fa-calendar"/> <t t-out="doc.date"/>
                     </div>
                 </div>
             </div>

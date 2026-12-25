@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qlkh_lead_kanban" model="ir.ui.view">
+        <field name="name">qlkh.lead.kanban</field>
+        <field name="model">qlkh.lead</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" sample="1">
+                <field name="stage"/>
+                <field name="name"/>
+                <field name="doanh_thu_du_kien"/>
+                <field name="nhan_vien_phu_trach_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <footer>
+                            <field name="doanh_thu_du_kien" widget="monetary"/>
+                            <field name="nhan_vien_phu_trach_id" widget="many2one_avatar_employee"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_qlkh_lead_list" model="ir.ui.view">
+        <field name="name">qlkh.lead.list</field>
+        <field name="model">qlkh.lead</field>
+        <field name="arch" type="xml">
+            <list decoration-success="stage == 'thang'" decoration-danger="stage == 'thua'" decoration-muted="stage == 'moi'" decoration-info="stage in ['lien_he', 'du_dieu_kien']" decoration-warning="stage in ['bao_gia', 'dam_phan']">
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="nguon"/>
+                <field name="stage"/>
+                <field name="doanh_thu_du_kien" widget="monetary" sum="Tổng dự kiến"/>
+                <field name="xac_suat"/>
+                <field name="nhan_vien_phu_trach_id"/>
+                <field name="score"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qlkh_lead_form" model="ir.ui.view">
+        <field name="name">qlkh.lead.form</field>
+        <field name="model">qlkh.lead</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_convert_customer" type="object" string="Chuyển thành khách hàng"
+                            class="btn-primary" invisible="customer_id"/>
+                    <button name="action_mark_won" type="object" string="Thắng" class="btn-success"
+                            invisible="stage in ['thang', 'thua']"/>
+                    <button name="action_mark_lost" type="object" string="Thua" class="btn-danger"
+                            invisible="stage in ['thang', 'thua']"/>
+                    <field name="stage" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Tiêu đề cơ hội..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contact_name"/>
+                            <field name="company_name"/>
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="customer_id"/>
+                        </group>
+                        <group>
+                            <field name="nguon"/>
+                            <field name="nhan_vien_phu_trach_id" widget="many2one_avatar_employee"/>
+                            <field name="xac_suat"/>
+                            <field name="doanh_thu_du_kien" widget="monetary"/>
+                            <field name="doanh_thu_co_so" widget="monetary"/>
+                            <field name="score"/>
+                            <field name="ngay_hen"/>
+                        </group>
+                    </group>
+                    <group string="Cạnh tranh &amp; kết quả">
+                        <field name="doi_thu"/>
+                        <field name="ly_do_thua"/>
+                    </group>
+                    <field name="note" placeholder="Ghi chú..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_qlkh_lead_search" model="ir.ui.view">
+        <field name="name">qlkh.lead.search</field>
+        <field name="model">qlkh.lead</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="email"/>
+                <field name="nhan_vien_phu_trach_id"/>
+                <filter name="open" string="Đang mở" domain="[('stage', 'not in', ['thang', 'thua'])]"/>
+                <filter name="won" string="Thắng" domain="[('stage', '=', 'thang')]"/>
+                <filter name="lost" string="Thua" domain="[('stage', '=', 'thua')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_stage" string="Giai đoạn" context="{'group_by': 'stage'}"/>
+                    <filter name="group_nguon" string="Nguồn" context="{'group_by': 'nguon'}"/>
+                    <filter name="group_nhan_vien" string="Nhân viên" context="{'group_by': 'nhan_vien_phu_trach_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_qlkh_lead" model="ir.actions.act_window">
+        <field name="name">Lead / Cơ hội</field>
+        <field name="res_model">qlkh.lead</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="context" eval="{'default_group_by': 'stage'}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tạo lead đầu tiên</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_crm_lead" name="Lead / Cơ hội" parent="menu_crm_root"
+              action="action_qlkh_lead" sequence="7"/>
+</odoo>

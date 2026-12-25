@@ -11,6 +11,7 @@ class Customer(models.Model):
     _name = 'qlkh.customer'
     _description = 'Khách hàng'
     _rec_name = 'name'
+    _inherit = ['ttdn.audit.mixin']
 
     name = fields.Char('Tên khách hàng', required=True)
     code = fields.Char('Mã khách hàng', default=lambda self: self._generate_code(), readonly=True, copy=False)
@@ -99,26 +100,30 @@ class Customer(models.Model):
         string='Sản phẩm/Dịch vụ'
     )
 
-    _sql_constraints = [
-        ('code_unique', 'unique(code)', 'Mã khách hàng phải là duy nhất!'),
-        ('name_unique', 'unique(name)', 'Tên khách hàng phải là duy nhất!')
-    ]
+    _code_unique = models.Constraint('UNIQUE(code)', 'Mã khách hàng phải là duy nhất!')
+    _name_unique = models.Constraint('UNIQUE(name)', 'Tên khách hàng phải là duy nhất!')
 
     @api.model
     def _generate_code(self):
         """Tự sinh mã khách hàng duy nhất"""
         import time
-        return 'KH' + time.strftime('%Y%m%d%H%M%S')
+        return 'KH' + time.strftime('%Y%m%d%H%M%S') + f'{time.time_ns() % 1_000_000:06d}'
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
+        customers = self.browse()
+        for vals in vals_list:
+            customers |= self._create_one(vals)
+        return customers
+
+    def _create_one(self, vals):
         if 'name' in vals and self.search([('name', '=', vals['name'])]):
             raise ValidationError('Tên khách hàng đã tồn tại!')
 
         if not vals.get('code'):
             vals['code'] = self._generate_code()
 
-        customer = super().create(vals)
+        customer = super(Customer, self).create([vals])
 
         if customer.status == 'da_xac_thuc':
             if not self.env['qlkh.appointment'].search([('customer_id', '=', customer.id)], limit=1):
@@ -132,7 +137,7 @@ class Customer(models.Model):
                 })
 
         if customer.status == 'da_gui_bao_gia' and not customer.quotation_ids:
-            today_code = fields.Date.today().replace('-', '')
+            today_code = fields.Date.today().strftime('%Y%m%d')
             self.env['qlkh.quotation'].create({
                 'name': f'BQ-{customer.code or customer.id}-{today_code}',
                 'customer_id': customer.id,
@@ -370,7 +375,7 @@ class Customer(models.Model):
                     })
 
             if customer.status == 'da_gui_bao_gia' and not customer.quotation_ids:
-                today_code = fields.Date.today().replace('-', '')
+                today_code = fields.Date.today().strftime('%Y%m%d')
                 self.env['qlkh.quotation'].create({
                     'name': f'BQ-{customer.code or customer.id}-{today_code}',
                     'customer_id': customer.id,

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qlkh_ticket_list" model="ir.ui.view">
+        <field name="name">qlkh.ticket.list</field>
+        <field name="model">qlkh.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue" decoration-success="stage in ['da_giai_quyet', 'dong']" decoration-warning="stage in ['moi', 'cho_khach']" decoration-info="stage == 'dang_xu_ly'">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="nhan_vien_id"/>
+                <field name="uu_tien" widget="badge"/>
+                <field name="stage" widget="badge"/>
+                <field name="date_deadline"/>
+                <field name="is_overdue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qlkh_ticket_form" model="ir.ui.view">
+        <field name="name">qlkh.ticket.form</field>
+        <field name="model">qlkh.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Bắt đầu xử lý" class="btn-primary"
+                            invisible="stage != 'moi'"/>
+                    <button name="action_resolve" type="object" string="Đã giải quyết" class="btn-success"
+                            invisible="stage in ['da_giai_quyet', 'dong']"/>
+                    <button name="action_close" type="object" string="Đóng" invisible="stage == 'dong'"/>
+                    <field name="stage" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Tiêu đề ticket..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="nhan_vien_id" widget="many2one_avatar_employee"/>
+                            <field name="kenh"/>
+                            <field name="uu_tien"/>
+                        </group>
+                        <group>
+                            <field name="date_deadline"/>
+                            <field name="is_overdue"/>
+                        </group>
+                    </group>
+                    <field name="mo_ta" placeholder="Mô tả vấn đề..."/>
+                    <group string="Đánh giá của khách hàng" col="2">
+                        <field name="csat_diem"/>
+                        <field name="csat_nhan_xet"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_qlkh_ticket_search" model="ir.ui.view">
+        <field name="name">qlkh.ticket.search</field>
+        <field name="model">qlkh.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="nhan_vien_id"/>
+                <filter name="open" string="Đang mở" domain="[('stage', 'not in', ['da_giai_quyet', 'dong'])]"/>
+                <filter name="overdue" string="Quá hạn" domain="[('is_overdue', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_stage" string="Trạng thái" context="{'group_by': 'stage'}"/>
+                    <filter name="group_uu_tien" string="Ưu tiên" context="{'group_by': 'uu_tien'}"/>
+                    <filter name="group_nhan_vien" string="Người xử lý" context="{'group_by': 'nhan_vien_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_qlkh_ticket" model="ir.actions.act_window">
+        <field name="name">Ticket hỗ trợ</field>
+        <field name="res_model">qlkh.ticket</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <menuitem id="menu_crm_ticket" name="Ticket hỗ trợ" parent="menu_crm_root"
+              action="action_qlkh_ticket" sequence="8"/>
+</odoo>

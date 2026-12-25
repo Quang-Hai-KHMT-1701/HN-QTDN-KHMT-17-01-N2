@@ -5,4 +5,8 @@ from . import contract
 from . import customer_interaction
 from . import appointment
 from . import contract_product
+from . import lead
+from . import ticket
+from . import hoa_don
+from . import crm_extensions
 from . import dashboard_helper

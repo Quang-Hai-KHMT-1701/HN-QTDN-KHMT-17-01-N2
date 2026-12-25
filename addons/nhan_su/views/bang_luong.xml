@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nhan_su_bang_luong_list" model="ir.ui.view">
+        <field name="name">nhan_su.bang_luong.list</field>
+        <field name="model">nhan_su.bang_luong</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'paid'" decoration-info="state == 'confirmed'" decoration-muted="state == 'draft'">
+                <field name="nhan_vien_id"/>
+                <field name="thang"/>
+                <field name="nam"/>
+                <field name="gross" widget="monetary" sum="Tổng thu nhập"/>
+                <field name="bhxh" widget="monetary" sum="Tổng BHXH"/>
+                <field name="thue_tncn" widget="monetary" sum="Tổng thuế"/>
+                <field name="thuc_linh" widget="monetary" sum="Tổng thực lĩnh"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_bang_luong_form" model="ir.ui.view">
+        <field name="name">nhan_su.bang_luong.form</field>
+        <field name="model">nhan_su.bang_luong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Tính lương" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Xác nhận" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_pay" type="object" string="Đã chi trả" class="btn-success"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_export_bank" type="object" string="Xuất chuyển khoản"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <span>Phiếu lương </span>
+                            <field name="thang" class="oe_inline"/> / <field name="nam" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="hop_dong_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="ngay_cong_chuan"/>
+                            <field name="ngay_cong"/>
+                            <field name="gio_tang_ca"/>
+                        </group>
+                    </group>
+                    <group string="Thu nhập">
+                        <group>
+                            <field name="luong_co_ban" widget="monetary"/>
+                            <field name="he_so_luong"/>
+                            <field name="phu_cap" widget="monetary"/>
+                            <field name="luong_theo_cong" widget="monetary"/>
+                            <field name="don_gia_tang_ca" widget="monetary"/>
+                            <field name="tien_tang_ca" widget="monetary"/>
+                        </group>
+                        <group>
+                            <field name="thuong" widget="monetary"/>
+                            <field name="khau_tru" widget="monetary"/>
+                            <field name="gross" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Khấu trừ &amp; thực lĩnh">
+                        <group>
+                            <field name="bhxh" widget="monetary"/>
+                            <field name="so_nguoi_phu_thuoc"/>
+                            <field name="giam_tru_gia_canh" widget="monetary"/>
+                            <field name="thu_nhap_chiu_thue" widget="monetary"/>
+                        </group>
+                        <group>
+                            <field name="thue_tncn" widget="monetary"/>
+                            <field name="thuc_linh" widget="monetary" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Ghi chú..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_bang_luong_search" model="ir.ui.view">
+        <field name="name">nhan_su.bang_luong.search</field>
+        <field name="model">nhan_su.bang_luong</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <filter name="draft" string="Nháp" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Đã xác nhận" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="paid" string="Đã chi trả" domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_nhan_vien" string="Nhân viên" context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_thang" string="Tháng" context="{'group_by': 'thang'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_bang_luong" model="ir.actions.act_window">
+        <field name="name">Bảng lương</field>
+        <field name="res_model">nhan_su.bang_luong</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <record id="view_nhan_su_bang_luong_wizard_form" model="ir.ui.view">
+        <field name="name">nhan_su.bang_luong.wizard.form</field>
+        <field name="model">nhan_su.bang_luong.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tính lương tháng">
+                <group>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Tính lương" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_bang_luong_wizard" model="ir.actions.act_window">
+        <field name="name">Tính lương tháng</field>
+        <field name="res_model">nhan_su.bang_luong.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_nhan_su_bang_luong" name="Bảng lương" parent="menu_root"
+              action="action_nhan_su_bang_luong" sequence="8"/>
+    <menuitem id="menu_nhan_su_bang_luong_generate" name="Tính lương tháng" parent="menu_nhan_su_bang_luong"
+              action="action_nhan_su_bang_luong_wizard" sequence="1"/>
+</odoo>

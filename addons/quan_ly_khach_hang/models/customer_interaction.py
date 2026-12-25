@@ -45,9 +45,15 @@ class CustomerInteraction(models.Model):
     ], string='Nhãn cảm xúc')
     sentiment_summary = fields.Text('Tóm tắt cảm xúc')
 
-    @api.model
-    def create(self, vals):
-        interaction = super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        interactions = self.browse()
+        for vals in vals_list:
+            interactions |= self._create_one(vals)
+        return interactions
+
+    def _create_one(self, vals):
+        interaction = super(CustomerInteraction, self).create([vals])
         
         # ========== TRIGGER 11: Tạo meeting khi có khiếu nại ==========
         if interaction.type == 'khieu_nai':

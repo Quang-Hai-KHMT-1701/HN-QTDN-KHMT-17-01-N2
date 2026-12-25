@@ -8,9 +8,11 @@
     'license': 'LGPL-3',
     'author': 'Your Company',
     'website': 'http://yourcompany.com',
-    'depends': ['base', 'hr'],
+    'depends': ['base', 'hr', 'ttdn_security'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
+        'data/sequence.xml',
+        'data/cron.xml',
         'views/customer.xml',
         'views/quotation.xml',
         'views/contract.xml',
@@ -19,21 +21,13 @@
         'views/product.xml',
         'views/dashboard.xml',  # Dashboard action
         'views/menu.xml',       # Menu
-        'views/dashboard_templates.xml',
+        'views/lead.xml',
+        'views/ticket.xml',
+        'views/hoa_don.xml',
+        'views/crm_extensions.xml',
+        'report/quotation_report.xml',
     ],
-    'qweb': [
-        'static/src/xml/crm_dashboard.xml',
-    ],
-    'assets': {
-        'web.assets_backend': [
-            'quan_ly_khach_hang/static/src/css/crm_dashboard.css',
-            'quan_ly_khach_hang/static/src/js/crm_dashboard.js',
-            'quan_ly_khach_hang/static/src/xml/crm_dashboard.xml',
-        ],
-        'web.assets_qweb': [
-            'quan_ly_khach_hang/static/src/xml/crm_dashboard.xml',
-        ],
-    },
+    # Dashboard CRM được vẽ lại bằng OWL trong module ttdn_theme (Odoo 20).
     'installable': True,
     'application': True,
 }

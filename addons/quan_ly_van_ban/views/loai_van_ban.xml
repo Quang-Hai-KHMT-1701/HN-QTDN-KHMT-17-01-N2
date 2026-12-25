@@ -24,10 +24,10 @@
         <field name="name">loai_van_ban.tree</field>
         <field name="model">loai_van_ban</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="ma_loai_van_ban"/>
                 <field name="ten_loai_van_ban"/>
-            </tree>
+            </list>
         </field>
     </record>
 

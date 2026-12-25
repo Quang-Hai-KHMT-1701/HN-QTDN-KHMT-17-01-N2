@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nhóm vai trò dùng chung cho toàn hệ thống ERP -->
+    <record id="group_category_ttdn" model="ir.module.category">
+        <field name="name">TTDN ERP</field>
+        <field name="sequence">10</field>
+        <field name="description">Vai trò nghiệp vụ trong hệ thống ERP của Trường Đại học Đại Nam.</field>
+    </record>
+
+    <record id="privilege_ttdn_roles" model="res.groups.privilege">
+        <field name="name">Vai trò ERP</field>
+        <field name="category_id" ref="group_category_ttdn"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_role_clerk" model="res.groups">
+        <field name="name">Văn thư</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Quản lý toàn bộ văn bản đến/đi, sổ văn bản và lưu trữ.</field>
+    </record>
+
+    <record id="group_role_hr" model="res.groups">
+        <field name="name">Nhân sự</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Quản lý hồ sơ nhân sự, tuyển dụng, chấm công và nghỉ phép.</field>
+    </record>
+
+    <record id="group_role_payroll" model="res.groups">
+        <field name="name">Kế toán lương</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Xem và tính lương, BHXH, thuế thu nhập cá nhân.</field>
+    </record>
+
+    <record id="group_role_sales" model="res.groups">
+        <field name="name">Kinh doanh / CSKH</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Quản lý khách hàng, báo giá, hợp đồng và chăm sóc khách hàng.</field>
+    </record>
+
+    <record id="group_role_manager" model="res.groups">
+        <field name="name">Trưởng phòng / Quản lý</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Duyệt văn bản cấp phòng ban và quản lý nhân viên trực thuộc.</field>
+    </record>
+
+    <record id="group_role_director" model="res.groups">
+        <field name="name">Ban giám đốc</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Xem toàn bộ dữ liệu nghiệp vụ và duyệt cấp cuối.</field>
+    </record>
+
+    <record id="group_role_auditor" model="res.groups">
+        <field name="name">Kiểm toán</field>
+        <field name="privilege_id" ref="privilege_ttdn_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Chỉ đọc dữ liệu và xuất báo cáo phục vụ kiểm toán nội bộ.</field>
+    </record>
+</odoo>

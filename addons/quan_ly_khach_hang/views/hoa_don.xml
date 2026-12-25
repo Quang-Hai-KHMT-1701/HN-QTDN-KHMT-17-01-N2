@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qlkh_hoa_don_list" model="ir.ui.view">
+        <field name="name">qlkh.hoa_don.list</field>
+        <field name="model">qlkh.hoa_don</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue" decoration-success="state == 'da_thanh_toan'" decoration-muted="state == 'nhap'" decoration-warning="state == 'da_gui'">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="ngay_lap"/>
+                <field name="ngay_den_han"/>
+                <field name="so_tien" widget="monetary" sum="Tổng"/>
+                <field name="con_lai" widget="monetary" sum="Còn lại"/>
+                <field name="state" widget="badge"/>
+                <field name="is_overdue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qlkh_hoa_don_form" model="ir.ui.view">
+        <field name="name">qlkh.hoa_don.form</field>
+        <field name="model">qlkh.hoa_don</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Gửi hóa đơn" class="btn-primary"
+                            invisible="state != 'nhap'"/>
+                    <button name="action_pay" type="object" string="Đã thanh toán" class="btn-success"
+                            invisible="state in ['da_thanh_toan', 'huy']"/>
+                    <button name="action_cancel" type="object" string="Hủy" invisible="state == 'da_thanh_toan'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="contract_id"/>
+                        </group>
+                        <group>
+                            <field name="ngay_lap"/>
+                            <field name="ngay_den_han"/>
+                            <field name="ngay_thanh_toan" invisible="state != 'da_thanh_toan'"/>
+                        </group>
+                    </group>
+                    <group string="Số tiền">
+                        <field name="so_tien" widget="monetary"/>
+                        <field name="da_thanh_toan" widget="monetary"/>
+                        <field name="con_lai" widget="monetary"/>
+                    </group>
+                    <field name="ghi_chu" placeholder="Ghi chú..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_qlkh_hoa_don_search" model="ir.ui.view">
+        <field name="name">qlkh.hoa_don.search</field>
+        <field name="model">qlkh.hoa_don</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <filter name="unpaid" string="Chưa thanh toán" domain="[('state', '!=', 'da_thanh_toan'), ('state', '!=', 'huy')]"/>
+                <filter name="overdue" string="Quá hạn" domain="[('is_overdue', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                    <filter name="group_customer" string="Khách hàng" context="{'group_by': 'customer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_qlkh_hoa_don" model="ir.actions.act_window">
+        <field name="name">Hóa đơn</field>
+        <field name="res_model">qlkh.hoa_don</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <menuitem id="menu_crm_hoa_don" name="Hóa đơn" parent="menu_crm_root"
+              action="action_qlkh_hoa_don" sequence="9"/>
+</odoo>

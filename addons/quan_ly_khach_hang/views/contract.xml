@@ -12,24 +12,24 @@
                             type="object"
                             string="Gửi duyệt"
                             class="btn-primary"
-                            attrs="{'invisible': [('status', 'not in', ['nhap'])]}"/>
+                            invisible="status not in ['nhap']"/>
                         <button
                             name="action_approve"
                             type="object"
                             string="Phê duyệt"
                             class="btn-primary"
-                            attrs="{'invisible': [('status', 'not in', ['cho_duyet'])]}"/>
+                            invisible="status not in ['cho_duyet']"/>
                         <button
                             name="action_activate"
                             type="object"
                             string="Kích hoạt"
                             class="btn-primary"
-                            attrs="{'invisible': [('status', 'not in', ['da_duyet'])]}"/>
+                            invisible="status not in ['da_duyet']"/>
                         <button name="action_check_expiring" 
             type="object" 
             string="Kiểm tra hợp đồng sắp hết hạn" 
             class="btn-secondary"
-            attrs="{'invisible': [('status', 'not in', ['hieu_luc'])]}"/>
+            invisible="status not in ['hieu_luc']"/>
                     </header>   
                     <sheet>
                         <div class="oe_title">
@@ -70,14 +70,14 @@
             <field name="name">qlkh.contract.tree</field>
             <field name="model">qlkh.contract</field>
             <field name="arch" type="xml">
-                <tree>
+                <list decoration-muted="status == 'nhap'" decoration-warning="status in ['cho_duyet', 'sap_het_han']" decoration-success="status == 'hieu_luc'" decoration-danger="status == 'het_han'">
                     <field name="name"/>
                     <field name="customer_id"/>
                     <field name="date_start"/>
                     <field name="date_end"/>
                     <field name="contract_value" widget="monetary" sum="Tổng giá trị"/>
                     <field name="status" decoration-success="status == 'hieu_luc'" decoration-warning="status == 'sap_het_han'" decoration-danger="status == 'het_han'" decoration-info="status == 'da_duyet'"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -91,7 +91,7 @@
                     <separator/>
                     <filter name="active_contracts" string="Đang hiệu lực" domain="[('status', '=', 'hieu_luc')]"/>
                     <filter name="expiring_soon" string="Sắp hết hạn" domain="[('status', '=', 'sap_het_han')]"/>
-                    <group expand="0" string="Group By">
+                    <group>
                         <filter name="group_by_status" string="Trạng thái" context="{'group_by': 'status'}"/>
                         <filter name="group_by_customer" string="Khách hàng" context="{'group_by': 'customer_id'}"/>
                     </group>
@@ -102,7 +102,7 @@
         <record id="action_contract" model="ir.actions.act_window">
             <field name="name">Hợp đồng</field>
             <field name="res_model">qlkh.contract</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="view_contract_search"/>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">

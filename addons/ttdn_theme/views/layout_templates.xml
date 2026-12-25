@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Font thương hiệu: Be Vietnam Pro (tiêu đề) + Noto Sans (nội dung) -->
+    <template id="layout_fonts" inherit_id="web.layout">
+        <xpath expr="//title" position="after">
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link rel="stylesheet"
+                  href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap"/>
+        </xpath>
+    </template>
+
+    <!-- Màu thanh trình duyệt -->
+    <template id="webclient_bootstrap_color" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="content">#1E3A5F</attribute>
+        </xpath>
+    </template>
+
+</odoo>

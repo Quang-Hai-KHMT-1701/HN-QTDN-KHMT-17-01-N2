@@ -13,31 +13,31 @@
                             type="object"
                             string="Gửi email"
                             class="btn-primary"
-                            attrs="{'invisible': [('status', 'in', ['da_gui','chap_nhan','tu_choi'])]}"/>
+                            invisible="status in ['da_gui', 'chap_nhan', 'tu_choi']"/>
                         <button
                             name="action_mark_viewed"
                             type="object"
                             string="Đã xem"
                             class="btn-secondary"
-                            attrs="{'invisible': [('status', '!=', 'da_gui')]}"/>
+                            invisible="status != 'da_gui'"/>
                         <button
                             name="action_set_negotiation"
                             type="object"
                             string="Đàm phán"
                             class="btn-warning"
-                            attrs="{'invisible': [('status', 'in', ['dam_phan','chap_nhan','tu_choi'])]}"/>
+                            invisible="status in ['dam_phan', 'chap_nhan', 'tu_choi']"/>
                         <button
                             name="action_reject"
                             type="object"
                             string="Từ chối"
                             class="btn-danger"
-                            attrs="{'invisible': [('status', 'in', ['chap_nhan','tu_choi'])]}"/>
+                            invisible="status in ['chap_nhan', 'tu_choi']"/>
                         <button
                             name="action_accept_quotation"
                             type="object"
                             string="Chấp nhận"
                             class="btn-primary"
-                            attrs="{'invisible': [('status', 'in', ['chap_nhan', 'tu_choi'])]}"/>
+                            invisible="status in ['chap_nhan', 'tu_choi']"/>
                     </header>
                     <sheet>
                         <group>
@@ -56,8 +56,8 @@
                         </group>
                         <notebook>
                             <page string="Chi tiết sản phẩm">
-                                <field name="line_ids" context="{'default_quotation_id': active_id}">
-                                    <tree editable="bottom" decoration-info="quantity > 10">
+                                <field name="line_ids" context="{'default_quotation_id': id}">
+                                    <list editable="bottom" decoration-info="quantity > 10">
                                         <field name="product_name" placeholder="Tên sản phẩm (tự động)" readonly="1"/>
                                         <field name="description" placeholder="Mô tả..."/>
                                         <field name="quantity" sum="Tổng số lượng"/>
@@ -67,18 +67,18 @@
                                         <field name="price_subtotal" widget="monetary" sum="Tổng thành tiền"/>
                                         <field name="price_tax" widget="monetary" sum="Tổng VAT"/>
                                         <field name="price_total" widget="monetary" sum="Tổng cộng"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                             <page string="Hợp đồng liên quan">
                                 <field name="contract_ids">
-                                    <tree>
+                                    <list>
                                         <field name="name"/>
                                         <field name="date_start"/>
                                         <field name="date_end"/>
                                         <field name="contract_value" widget="monetary"/>
                                         <field name="status"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                             <page string="Ghi chú">
@@ -95,14 +95,14 @@
             <field name="name">qlkh.quotation.tree</field>
             <field name="model">qlkh.quotation</field>
             <field name="arch" type="xml">
-                <tree>
+                <list decoration-muted="status == 'nhap'" decoration-warning="status in ['dam_phan', 'da_xem']" decoration-success="status == 'chap_nhan'" decoration-danger="status == 'tu_choi'">
                     <field name="name"/>
                     <field name="customer_id"/>
                     <field name="date"/>
                     <field name="quotation_value" widget="monetary" sum="Tổng giá trị"/>
                     <field name="status" decoration-success="status == 'chap_nhan'" decoration-danger="status == 'tu_choi'" decoration-warning="status == 'dam_phan'" decoration-info="status == 'da_gui'"/>
                     <field name="meet_url"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -119,7 +119,7 @@
                     <separator/>
                     <filter name="my_quotations" string="Báo giá của tôi" domain="[('customer_id.nhan_vien_phu_trach_id', '=', uid)]"/>
                     <filter name="approved" string="Đã chấp nhận" domain="[('status', '=', 'chap_nhan')]"/>
-                    <group expand="0" string="Group By">
+                    <group>
                         <filter name="group_by_status" string="Trạng thái" context="{'group_by': 'status'}"/>
                         <filter name="group_by_customer" string="Khách hàng" context="{'group_by': 'customer_id'}"/>
                     </group>
@@ -131,7 +131,7 @@
         <record id="action_quotation" model="ir.actions.act_window">
             <field name="name">Báo giá</field>
             <field name="res_model">qlkh.quotation</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="view_quotation_search"/>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">

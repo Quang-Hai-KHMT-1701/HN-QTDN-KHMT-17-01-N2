@@ -72,7 +72,7 @@ class Appointment(models.Model):
                 if rec.customer_id and rec.customer_id.status in ('da_xac_thuc', 'tiem_nang'):
                     if not rec.customer_id.quotation_ids:
                         quotation = self.env['qlkh.quotation'].create({
-                            'name': f'BQ-{rec.customer_id.code or rec.customer_id.id}-{fields.Date.today().replace("-", "")}',
+                            'name': f'BQ-{rec.customer_id.code or rec.customer_id.id}-{fields.Date.today().strftime("%Y%m%d")}',
                             'customer_id': rec.customer_id.id,
                             'date': fields.Date.today(),
                             'status': 'nhap',

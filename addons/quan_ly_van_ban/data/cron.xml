@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_server_overdue_routing" model="ir.actions.server">
+        <field name="name">Văn bản: nhắc xử lý quá hạn</field>
+        <field name="model_id" ref="model_van_ban_routing"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_overdue_routing()</field>
+    </record>
+
+    <record id="ir_cron_check_overdue_routing" model="ir.cron">
+        <field name="ir_actions_server_id" ref="action_server_overdue_routing"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="action_server_process_ocr" model="ir.actions.server">
+        <field name="name">Văn bản: xử lý hàng đợi OCR</field>
+        <field name="model_id" ref="model_van_ban_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_ocr_queue()</field>
+    </record>
+
+    <record id="ir_cron_process_ocr" model="ir.cron">
+        <field name="ir_actions_server_id" ref="action_server_process_ocr"/>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

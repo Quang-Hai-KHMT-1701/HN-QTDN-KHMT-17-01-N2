@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_audit_log_system,ttdn.audit.log.system,ttdn.audit.log,base.group_system,r,
+access_audit_log_director,ttdn.audit.log.director,ttdn.audit.log,ttdn_security.group_role_director,r,
+access_audit_log_auditor,ttdn.audit.log.auditor,ttdn.audit.log,ttdn_security.group_role_auditor,r,

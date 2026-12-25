@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_server_lead_followup" model="ir.actions.server">
+        <field name="name">CRM: nhắc lead chưa chăm sóc</field>
+        <field name="model_id" ref="model_qlkh_lead"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_followup_stale_leads()</field>
+    </record>
+    <record id="ir_cron_lead_followup" model="ir.cron">
+        <field name="ir_actions_server_id" ref="action_server_lead_followup"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="action_server_ticket_sla" model="ir.actions.server">
+        <field name="name">CRM: cảnh báo ticket quá hạn SLA</field>
+        <field name="model_id" ref="model_qlkh_ticket"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_escalate_overdue()</field>
+    </record>
+    <record id="ir_cron_ticket_sla" model="ir.cron">
+        <field name="ir_actions_server_id" ref="action_server_ticket_sla"/>
+        <field name="interval_number">4</field>
+        <field name="interval_type">hours</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="action_server_invoice_overdue" model="ir.actions.server">
+        <field name="name">CRM: nhắc hóa đơn quá hạn</field>
+        <field name="model_id" ref="model_qlkh_hoa_don"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remind_overdue()</field>
+    </record>
+    <record id="ir_cron_invoice_overdue" model="ir.cron">
+        <field name="ir_actions_server_id" ref="action_server_invoice_overdue"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

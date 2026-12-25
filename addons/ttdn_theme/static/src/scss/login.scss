@@ -1,0 +1,265 @@
+// ============================================================
+// TTDN ERP - Trang đăng nhập thương hiệu
+// ============================================================
+
+body.o_web_login {
+    #wrapwrap > main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.ttdn-login {
+    --ttdn-navy: #1E3A5F;
+    --ttdn-blue: #2563EB;
+    --ttdn-border: #CBD5E1;
+    --ttdn-muted-fg: #475569;
+    --portal-primary-color: #2563EB;
+
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    flex: 1;
+    min-height: 100vh;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-family: "Noto Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    h1,
+    h2 {
+        font-family: "Be Vietnam Pro", "Noto Sans", sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    // ===== Cột giới thiệu =====
+    .ttdn-login-brand {
+        position: relative;
+        overflow: hidden;
+        padding: 48px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        background: linear-gradient(135deg, #1E3A5F 0%, #25528F 55%, #2563EB 100%);
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: -120px;
+            bottom: -160px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 34px;
+            line-height: 1.2;
+            max-width: 420px;
+            margin: 40px 0 0;
+        }
+
+        p {
+            color: #CBD5E1;
+            max-width: 420px;
+            margin: 12px 0 0;
+            font-size: 14px;
+        }
+
+        footer {
+            font-size: 12px;
+            color: #CBD5E1;
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    .ttdn-login-brand-top {
+        position: relative;
+        z-index: 1;
+    }
+
+    .ttdn-brand-row,
+    .ttdn-login-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ttdn-brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: "Be Vietnam Pro", "Noto Sans", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        flex: 0 0 auto;
+    }
+
+    .ttdn-brand-mark-sm {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 13px;
+        background: var(--ttdn-navy);
+        color: #fff;
+    }
+
+    .ttdn-brand-name {
+        font-family: "Be Vietnam Pro", "Noto Sans", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .ttdn-brand-sub {
+        font-size: 11px;
+        color: #CBD5E1;
+    }
+
+    .ttdn-login-features {
+        list-style: none;
+        padding: 0;
+        margin: 26px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 420px;
+
+        li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13.5px;
+            color: #E2E8F0;
+        }
+
+        .ttdn-tick {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.25);
+            color: #6EE7B7;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            margin-top: 1px;
+        }
+    }
+
+    // ===== Cột form =====
+    .ttdn-login-form {
+        display: grid;
+        place-items: center;
+        padding: 32px;
+    }
+
+    .ttdn-login-card {
+        width: 100%;
+        max-width: 380px;
+
+        .ttdn-login-brand-row {
+            margin-bottom: 26px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 6px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ttdn-muted-fg);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid var(--ttdn-border);
+            border-radius: 10px;
+            background: #fff;
+            color: #0F172A;
+            font-size: 14px;
+
+            &:focus {
+                border-color: var(--ttdn-blue);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+                outline: none;
+            }
+        }
+
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .input-group .btn {
+            border: 1px solid var(--ttdn-border);
+            border-left: 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .btn-primary {
+            width: 100%;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--ttdn-blue);
+            border-color: var(--ttdn-blue);
+            font-weight: 600;
+            font-size: 14px;
+
+            &:hover {
+                background: #1D4ED8;
+                border-color: #1D4ED8;
+            }
+        }
+
+        .oe_login_buttons {
+            padding-top: 12px;
+        }
+
+        .btn-link {
+            color: var(--ttdn-blue);
+            font-size: 12.5px;
+        }
+
+        .o_user_switch_btn {
+            font-size: 12.5px;
+        }
+
+        .alert {
+            font-size: 13px;
+        }
+    }
+
+    .ttdn-login-note {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--ttdn-muted-fg);
+        text-align: center;
+
+        b {
+            color: #0F172A;
+        }
+    }
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+
+        .ttdn-login-brand {
+            display: none;
+        }
+    }
+}

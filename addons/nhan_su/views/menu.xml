@@ -90,6 +90,12 @@
             parent="menu_quan_ly_iot" 
             action="action_iot_project_assignment" 
             sequence="1"/>
+
+        <menuitem name="Hợp đồng lao động"
+            id="menu_nhan_su_hop_dong"
+            parent="menu_root"
+            sequence="4"
+            action="action_nhan_su_hop_dong"/>
             
         <!-- Lịch sử sử dụng thiết bị IoT removed -->
     </data>

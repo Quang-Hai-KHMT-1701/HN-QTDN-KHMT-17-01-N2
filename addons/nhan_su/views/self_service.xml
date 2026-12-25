@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== TỰ PHỤC VỤ (NS-20) ==================== -->
+    <record id="action_self_payslip" model="ir.actions.act_window">
+        <field name="name">Phiếu lương của tôi</field>
+        <field name="res_model">nhan_su.bang_luong</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nhan_vien_id.user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_self_contract" model="ir.actions.act_window">
+        <field name="name">Hợp đồng của tôi</field>
+        <field name="res_model">nhan_su.hop_dong</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nhan_vien_id.user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_self_employee" model="ir.actions.act_window">
+        <field name="name">Hồ sơ của tôi</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_self_documents" model="ir.actions.act_window">
+        <field name="name">Giấy tờ của tôi</field>
+        <field name="res_model">nhan_su.giay_to</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nhan_vien_id.user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_self_evaluation" model="ir.actions.act_window">
+        <field name="name">Đánh giá KPI của tôi</field>
+        <field name="res_model">nhan_su.danh_gia</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nhan_vien_id.user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_self_onboarding" model="ir.actions.act_window">
+        <field name="name">Hội nhập / Rời đi của tôi</field>
+        <field name="res_model">nhan_su.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('nhan_vien_id.user_id', '=', uid)]</field>
+    </record>
+
+    <menuitem id="menu_self_service" name="Tự phục vụ" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_self_payslip" name="Phiếu lương của tôi" parent="menu_self_service"
+              action="action_self_payslip" sequence="1"/>
+    <menuitem id="menu_self_contract" name="Hợp đồng của tôi" parent="menu_self_service"
+              action="action_self_contract" sequence="2"/>
+    <menuitem id="menu_self_employee" name="Hồ sơ của tôi" parent="menu_self_service"
+              action="action_self_employee" sequence="3"/>
+    <menuitem id="menu_self_documents" name="Giấy tờ của tôi" parent="menu_self_service"
+              action="action_self_documents" sequence="4"/>
+    <menuitem id="menu_self_evaluation" name="Đánh giá KPI của tôi" parent="menu_self_service"
+              action="action_self_evaluation" sequence="5"/>
+    <menuitem id="menu_self_onboarding" name="Hội nhập / Rời đi của tôi" parent="menu_self_service"
+              action="action_self_onboarding" sequence="6"/>
+
+    <!-- ==================== BÁO CÁO NHÂN SỰ (NS-22) ==================== -->
+    <record id="action_report_nhan_vien_stats" model="ir.actions.act_window">
+        <field name="name">Thống kê nhân viên</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="action_report_payroll" model="ir.actions.act_window">
+        <field name="name">Chi phí lương</field>
+        <field name="res_model">nhan_su.bang_luong</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="action_report_contract" model="ir.actions.act_window">
+        <field name="name">Hợp đồng lao động</field>
+        <field name="res_model">nhan_su.hop_dong</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="action_report_kpi" model="ir.actions.act_window">
+        <field name="name">Kết quả đánh giá KPI</field>
+        <field name="res_model">nhan_su.danh_gia</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <menuitem id="menu_nhan_su_reports" name="Báo cáo nhân sự" parent="menu_root" sequence="11"/>
+    <menuitem id="menu_report_nhan_vien_stats" name="Thống kê nhân viên" parent="menu_nhan_su_reports"
+              action="action_report_nhan_vien_stats" sequence="1"/>
+    <menuitem id="menu_report_payroll" name="Chi phí lương" parent="menu_nhan_su_reports"
+              action="action_report_payroll" sequence="2"/>
+    <menuitem id="menu_report_contract" name="Hợp đồng lao động" parent="menu_nhan_su_reports"
+              action="action_report_contract" sequence="3"/>
+    <menuitem id="menu_report_kpi" name="Kết quả đánh giá KPI" parent="menu_nhan_su_reports"
+              action="action_report_kpi" sequence="4"/>
+</odoo>

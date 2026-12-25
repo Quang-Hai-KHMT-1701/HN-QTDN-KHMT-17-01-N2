@@ -11,6 +11,7 @@ _logger = logging.getLogger(__name__)
 class Contract(models.Model):
     _name = 'qlkh.contract'
     _description = 'Hợp đồng khách hàng'
+    _inherit = ['ttdn.audit.mixin']
 
     name = fields.Char('Số hợp đồng', required=True)
     customer_id = fields.Many2one('qlkh.customer', string='Khách hàng', required=True)
@@ -152,9 +153,15 @@ class Contract(models.Model):
                     'Ngày kết thúc phải lớn hơn ngày bắt đầu'
                 )
             
-    @api.model
-    def create(self, vals):
-        contract = super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        contracts = self.browse()
+        for vals in vals_list:
+            contracts |= self._create_one(vals)
+        return contracts
+
+    def _create_one(self, vals):
+        contract = super(Contract, self).create([vals])
         
         # ========== TRIGGER 5: Meeting cho hợp đồng mới ==========
         if contract.customer_id and contract.status == 'nhap':
@@ -563,10 +570,4 @@ class Contract(models.Model):
             if rec.customer_id:
                 rec.customer_id.status = 'thanh_cong'
 
-    _sql_constraints = [
-    (
-        'contract_name_unique',
-        'unique(name)',
-        'Số hợp đồng phải là duy nhất!'
-    )
-]
+    _contract_name_unique = models.Constraint('UNIQUE(name)', 'Số hợp đồng phải là duy nhất!')

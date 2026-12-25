@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ttdn_audit_log_list" model="ir.ui.view">
+        <field name="name">ttdn.audit.log.list</field>
+        <field name="model">ttdn.audit.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="timestamp"/>
+                <field name="user_id"/>
+                <field name="action"/>
+                <field name="model_name"/>
+                <field name="res_name"/>
+                <field name="field_name"/>
+                <field name="old_value" optional="hide"/>
+                <field name="new_value" optional="hide"/>
+                <field name="ip_address" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ttdn_audit_log_form" model="ir.ui.view">
+        <field name="name">ttdn.audit.log.form</field>
+        <field name="model">ttdn.audit.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="timestamp"/>
+                            <field name="user_id"/>
+                            <field name="action"/>
+                            <field name="model_name"/>
+                            <field name="res_id"/>
+                            <field name="res_name"/>
+                        </group>
+                        <group>
+                            <field name="field_name"/>
+                            <field name="ip_address"/>
+                        </group>
+                    </group>
+                    <group string="Thay đổi">
+                        <field name="old_value" nolabel="1"/>
+                        <field name="new_value" nolabel="1"/>
+                    </group>
+                    <field name="note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ttdn_audit_log_search" model="ir.ui.view">
+        <field name="name">ttdn.audit.log.search</field>
+        <field name="model">ttdn.audit.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="model_name"/>
+                <field name="res_name"/>
+                <filter name="filter_create" string="Tạo mới" domain="[('action', '=', 'create')]"/>
+                <filter name="filter_write" string="Cập nhật" domain="[('action', '=', 'write')]"/>
+                <filter name="filter_unlink" string="Xóa" domain="[('action', '=', 'unlink')]"/>
+                <separator/>
+                <filter name="filter_today" string="Hôm nay" domain="[('timestamp', '>=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_user" string="Người dùng" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_action" string="Hành động" context="{'group_by': 'action'}"/>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ttdn_audit_log" model="ir.actions.act_window">
+        <field name="name">Nhật ký hệ thống</field>
+        <field name="res_model">ttdn.audit.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ttdn_audit_log_search"/>
+    </record>
+
+    <menuitem id="menu_ttdn_audit_log"
+              name="Nhật ký hệ thống"
+              action="action_ttdn_audit_log"
+              sequence="90"
+              groups="base.group_system,ttdn_security.group_role_auditor,ttdn_security.group_role_director"/>
+</odoo>

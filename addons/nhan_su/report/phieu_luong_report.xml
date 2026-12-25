@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_phieu_luong" model="ir.actions.report">
+        <field name="name">Phiếu lương</field>
+        <field name="model">nhan_su.bang_luong</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">nhan_su.report_phieu_luong</field>
+        <field name="print_report_name">'Phieu luong'</field>
+        <field name="binding_model_id" ref="model_nhan_su_bang_luong"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_phieu_luong">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">PHIẾU LƯƠNG THÁNG <t t-out="o.thang"/> / <t t-out="o.nam"/></h3>
+                        <p>
+                            Nhân viên: <b t-out="o.nhan_vien_id.name"/>
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Khoản mục</th>
+                                    <th class="text-end">Số tiền (VNĐ)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Lương cơ bản</td><td class="text-end"><span t-field="o.luong_co_ban" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Hệ số lương</td><td class="text-end" t-out="o.he_so_luong"/></tr>
+                                <tr><td>Ngày công</td><td class="text-end"><t t-out="o.ngay_cong"/> / <t t-out="o.ngay_cong_chuan"/></td></tr>
+                                <tr><td>Lương theo công</td><td class="text-end"><span t-field="o.luong_theo_cong" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Phụ cấp</td><td class="text-end"><span t-field="o.phu_cap" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Tăng ca (<t t-out="o.gio_tang_ca"/> giờ)</td><td class="text-end"><span t-field="o.tien_tang_ca" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Thưởng</td><td class="text-end"><span t-field="o.thuong" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Khấu trừ</td><td class="text-end"><span t-field="o.khau_tru" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr class="fw-bold"><td>TỔNG THU NHẬP</td><td class="text-end"><span t-field="o.gross" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>BHXH/BHYT/BHTN (10.5%)</td><td class="text-end"><span t-field="o.bhxh" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Thu nhập chịu thuế</td><td class="text-end"><span t-field="o.thu_nhap_chiu_thue" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr><td>Thuế TNCN</td><td class="text-end"><span t-field="o.thue_tncn" t-options="{'widget': 'monetary'}"/></td></tr>
+                                <tr class="fw-bold"><td>THỰC LĨNH</td><td class="text-end"><span t-field="o.thuc_linh" t-options="{'widget': 'monetary'}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>Người lao động</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Người lập phiếu</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

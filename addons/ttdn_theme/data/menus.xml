@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== MENU GỐC MỚI ==================== -->
+    <menuitem id="menu_ttdn_overview"
+              name="Tổng quan"
+              action="action_ttdn_overview"
+              sequence="-20"
+              web_icon="ttdn_theme,static/description/icons/overview.png"/>
+
+    <!-- ==================== ĐỔI TÊN / SẮP XẾP ỨNG DỤNG ==================== -->
+    <record id="quan_ly_van_ban.menu_quan_ly_van_ban_root" model="ir.ui.menu">
+        <field name="name">Văn bản</field>
+        <field name="sequence">10</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/van_ban.png</field>
+    </record>
+
+    <record id="quan_ly_khach_hang.menu_crm_root" model="ir.ui.menu">
+        <field name="name">Khách hàng</field>
+        <field name="sequence">20</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/khach_hang.png</field>
+    </record>
+
+    <record id="nhan_su.menu_root" model="ir.ui.menu">
+        <field name="name">Nhân sự</field>
+        <field name="sequence">30</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/nhan_su.png</field>
+    </record>
+
+    <record id="ttdn_security.menu_ttdn_audit_log" model="ir.ui.menu">
+        <field name="name">Nhật ký hệ thống</field>
+        <field name="sequence">40</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/audit.png</field>
+    </record>
+
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="name">Thảo luận</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="calendar.mail_menu_calendar" model="ir.ui.menu">
+        <field name="name">Lịch</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="name">Ứng dụng</field>
+        <field name="sequence">500</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/apps.png</field>
+    </record>
+
+    <record id="base.menu_administration" model="ir.ui.menu">
+        <field name="name">Cài đặt</field>
+        <field name="sequence">550</field>
+        <field name="web_icon">ttdn_theme,static/description/icons/settings.png</field>
+    </record>
+
+    <!-- ==================== ẨN ỨNG DỤNG MẶC ĐỊNH CỦA ODOO ==================== -->
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_recruitment.menu_hr_recruitment_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="hr_holidays.menu_hr_holidays_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="utm.menu_link_tracker_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="base.menu_tests" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- ==================== MENU CON: ĐỔI TÊN DASHBOARD ==================== -->
+    <record id="nhan_su.menu_hr_dashboard" model="ir.ui.menu">
+        <field name="name">Tổng quan</field>
+    </record>
+    <record id="quan_ly_khach_hang.menu_crm_dashboard" model="ir.ui.menu">
+        <field name="name">Tổng quan</field>
+    </record>
+    <record id="quan_ly_van_ban.menu_document_dashboard" model="ir.ui.menu">
+        <field name="name">Tổng quan</field>
+    </record>
+
+    <!-- ==================== THƯ MỤC VĂN BẢN: DÙNG FOLDER EXPLORER ==================== -->
+    <record id="quan_ly_van_ban.menu_van_ban_folder" model="ir.ui.menu">
+        <field name="action" ref="quan_ly_van_ban.action_van_ban_folder_explorer"/>
+    </record>
+
+</odoo>

@@ -20,7 +20,7 @@
                 <field name="child_ids"/>
                 <field name="parent_id"/>
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div class="oe_kanban_global_click oe_kanban_folder_item" 
                              t-att-data-folder-id="record.id.raw_value"
                              style="cursor: pointer; text-align: center; padding: 15px;">
@@ -34,11 +34,11 @@
                                 </strong>
                                 <div class="text-muted" style="font-size: 12px;">
                                     <i class="fa fa-file-text-o"/> 
-                                    <t t-esc="record.document_count.value or 0"/> văn bản
+                                    <t t-out="record.document_count.raw_value or 0"/> văn bản
                                 </div>
-                                <div t-if="record.child_ids.value.length > 0" class="text-muted" style="font-size: 11px;">
+                                <div t-if="record.child_ids.raw_value.length > 0" class="text-muted" style="font-size: 11px;">
                                     <i class="fa fa-folder-o"/> 
-                                    <t t-esc="record.child_ids.value.length"/> thư mục con
+                                    <t t-out="record.child_ids.raw_value.length"/> thư mục con
                                 </div>
                             </div>
                         </div>
@@ -52,7 +52,7 @@
     <record id="action_van_ban_folder_explorer_window" model="ir.actions.act_window">
         <field name="name">Thư mục văn bản</field>
         <field name="res_model">van_ban.folder</field>
-        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_mode">kanban,list,form</field>
         <field name="view_id" ref="view_van_ban_folder_kanban_icon"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">

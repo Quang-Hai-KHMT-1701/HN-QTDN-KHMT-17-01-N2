@@ -1,0 +1,77 @@
+id,name,model_id,group_id/id,operation,domain
+access_van_ban_document_user,van_ban.document.user,van_ban.document,base.group_user,r,"['&', ('do_mat', '=', 'thuong'), '|', '|', '|', ('nhan_vien_id.user_id', '=', user.id), ('routing_ids.assigned_to.user_id', '=', user.id), ('approval_ids.approver_user_id', '=', user.id), ('approval_ids.delegate_user_id', '=', user.id)]"
+access_van_ban_document_manager,van_ban.document.manager,van_ban.document,ttdn_security.group_role_manager,ru,
+access_van_ban_document_system,van_ban.document.system,van_ban.document,base.group_system,crud,
+access_van_ban_document_clerk,van_ban.document.clerk,van_ban.document,ttdn_security.group_role_clerk,crud,
+access_van_ban_document_director,van_ban.document.director,van_ban.document,ttdn_security.group_role_director,ru,
+access_van_ban_document_hr,van_ban.document.hr,van_ban.document,ttdn_security.group_role_hr,cr,
+access_van_ban_document_sales_create,van_ban.document.sales.create,van_ban.document,ttdn_security.group_role_sales,c,
+access_van_ban_document_sales_read,van_ban.document.sales.read,van_ban.document,ttdn_security.group_role_sales,r,"['|', ('nhan_vien_id.user_id', '=', user.id), ('routing_ids.assigned_to.user_id', '=', user.id)]"
+access_van_ban_document_auditor,van_ban.document.auditor,van_ban.document,ttdn_security.group_role_auditor,r,
+access_van_ban_folder_user,van_ban.folder.user,van_ban.folder,base.group_user,r,
+access_van_ban_folder_manager,van_ban.folder.manager,van_ban.folder,ttdn_security.group_role_manager,r,
+access_van_ban_folder_system,van_ban.folder.system,van_ban.folder,base.group_system,crud,
+access_van_ban_folder_clerk,van_ban.folder.clerk,van_ban.folder,ttdn_security.group_role_clerk,crud,
+access_van_ban_folder_director,van_ban.folder.director,van_ban.folder,ttdn_security.group_role_director,r,
+access_van_ban_folder_hr,van_ban.folder.hr,van_ban.folder,ttdn_security.group_role_hr,r,
+access_van_ban_folder_sales,van_ban.folder.sales,van_ban.folder,ttdn_security.group_role_sales,r,
+access_van_ban_folder_auditor,van_ban.folder.auditor,van_ban.folder,ttdn_security.group_role_auditor,r,
+access_van_ban_routing_user,van_ban.routing.user,van_ban.routing,base.group_user,r,"[('assigned_to.user_id', '=', user.id)]"
+access_van_ban_routing_manager,van_ban.routing.manager,van_ban.routing,ttdn_security.group_role_manager,ru,
+access_van_ban_routing_system,van_ban.routing.system,van_ban.routing,base.group_system,crud,
+access_van_ban_routing_clerk,van_ban.routing.clerk,van_ban.routing,ttdn_security.group_role_clerk,crud,
+access_van_ban_routing_director,van_ban.routing.director,van_ban.routing,ttdn_security.group_role_director,r,
+access_van_ban_routing_hr,van_ban.routing.hr,van_ban.routing,ttdn_security.group_role_hr,r,
+access_van_ban_routing_auditor,van_ban.routing.auditor,van_ban.routing,ttdn_security.group_role_auditor,r,
+access_van_ban_den_user,van_ban_den.user,van_ban_den,base.group_user,r,"[('document_id.nhan_vien_id.user_id', '=', user.id)]"
+access_van_ban_den_manager,van_ban_den.manager,van_ban_den,ttdn_security.group_role_manager,r,
+access_van_ban_den_system,van_ban_den.system,van_ban_den,base.group_system,crud,
+access_van_ban_den_clerk,van_ban_den.clerk,van_ban_den,ttdn_security.group_role_clerk,crud,
+access_van_ban_den_director,van_ban_den.director,van_ban_den,ttdn_security.group_role_director,r,
+access_van_ban_den_hr,van_ban_den.hr,van_ban_den,ttdn_security.group_role_hr,r,
+access_van_ban_den_auditor,van_ban_den.auditor,van_ban_den,ttdn_security.group_role_auditor,r,
+access_van_ban_di_user,van_ban_di.user,van_ban_di,base.group_user,r,"[('document_id.nhan_vien_id.user_id', '=', user.id)]"
+access_van_ban_di_manager,van_ban_di.manager,van_ban_di,ttdn_security.group_role_manager,r,
+access_van_ban_di_system,van_ban_di.system,van_ban_di,base.group_system,crud,
+access_van_ban_di_clerk,van_ban_di.clerk,van_ban_di,ttdn_security.group_role_clerk,crud,
+access_van_ban_di_director,van_ban_di.director,van_ban_di,ttdn_security.group_role_director,r,
+access_van_ban_di_hr,van_ban_di.hr,van_ban_di,ttdn_security.group_role_hr,r,
+access_van_ban_di_auditor,van_ban_di.auditor,van_ban_di,ttdn_security.group_role_auditor,r,
+access_loai_van_ban_user,loai_van_ban.user,loai_van_ban,base.group_user,r,
+access_loai_van_ban_manager,loai_van_ban.manager,loai_van_ban,ttdn_security.group_role_manager,r,
+access_loai_van_ban_system,loai_van_ban.system,loai_van_ban,base.group_system,crud,
+access_loai_van_ban_clerk,loai_van_ban.clerk,loai_van_ban,ttdn_security.group_role_clerk,crud,
+access_loai_van_ban_director,loai_van_ban.director,loai_van_ban,ttdn_security.group_role_director,r,
+access_loai_van_ban_hr,loai_van_ban.hr,loai_van_ban,ttdn_security.group_role_hr,r,
+access_loai_van_ban_sales,loai_van_ban.sales,loai_van_ban,ttdn_security.group_role_sales,r,
+access_loai_van_ban_auditor,loai_van_ban.auditor,loai_van_ban,ttdn_security.group_role_auditor,r,
+access_van_ban_approval_user,van_ban.approval.user,van_ban.approval,base.group_user,r,"['|', ('document_id.nhan_vien_id.user_id', '=', user.id), ('approver_user_id', '=', user.id)]"
+access_van_ban_approval_system,van_ban.approval.system,van_ban.approval,base.group_system,crud,
+access_van_ban_approval_clerk,van_ban.approval.clerk,van_ban.approval,ttdn_security.group_role_clerk,crud,
+access_van_ban_approval_manager,van_ban.approval.manager,van_ban.approval,ttdn_security.group_role_manager,crud,
+access_van_ban_approval_director,van_ban.approval.director,van_ban.approval,ttdn_security.group_role_director,crud,
+access_van_ban_approval_hr,van_ban.approval.hr,van_ban.approval,ttdn_security.group_role_hr,r,
+access_van_ban_approval_auditor,van_ban.approval.auditor,van_ban.approval,ttdn_security.group_role_auditor,r,
+access_van_ban_version_user,van_ban.version.user,van_ban.version,base.group_user,r,"[('document_id.nhan_vien_id.user_id', '=', user.id)]"
+access_van_ban_version_system,van_ban.version.system,van_ban.version,base.group_system,crud,
+access_van_ban_version_clerk,van_ban.version.clerk,van_ban.version,ttdn_security.group_role_clerk,crud,
+access_van_ban_version_manager,van_ban.version.manager,van_ban.version,ttdn_security.group_role_manager,r,
+access_van_ban_version_director,van_ban.version.director,van_ban.version,ttdn_security.group_role_director,r,
+access_van_ban_version_hr,van_ban.version.hr,van_ban.version,ttdn_security.group_role_hr,r,
+access_van_ban_version_sales,van_ban.version.sales,van_ban.version,ttdn_security.group_role_sales,r,
+access_van_ban_version_auditor,van_ban.version.auditor,van_ban.version,ttdn_security.group_role_auditor,r,
+access_van_ban_document_user_write,van_ban.document.user.write,van_ban.document,base.group_user,u,"[('nhan_vien_id.user_id', '=', user.id)]"
+access_van_ban_document_user_approver,van_ban.document.user.approver,van_ban.document,base.group_user,u,"[('approval_ids.approver_user_id', '=', user.id)]"
+access_van_ban_document_user_delegate,van_ban.document.user.delegate,van_ban.document,base.group_user,u,"[('approval_ids.delegate_user_id', '=', user.id)]"
+access_van_ban_approval_user_write,van_ban.approval.user.write,van_ban.approval,base.group_user,u,"[('approver_user_id', '=', user.id)]"
+access_van_ban_approval_user_delegate,van_ban.approval.user.delegate,van_ban.approval,base.group_user,u,"[('delegate_user_id', '=', user.id)]"
+access_van_ban_routing_user_write,van_ban.routing.user.write,van_ban.routing,base.group_user,u,"[('assigned_to.user_id', '=', user.id)]"
+access_van_ban_delegation_system,van_ban.delegation.system,van_ban.delegation,base.group_system,crud,
+access_van_ban_delegation_user,van_ban.delegation.user,van_ban.delegation,base.group_user,crud,"['|', ('from_user_id', '=', user.id), ('to_user_id', '=', user.id)]"
+access_van_ban_delegation_manager,van_ban.delegation.manager,van_ban.delegation,ttdn_security.group_role_manager,r,
+access_van_ban_delegation_director,van_ban.delegation.director,van_ban.delegation,ttdn_security.group_role_director,r,
+access_van_ban_delegation_auditor,van_ban.delegation.auditor,van_ban.delegation,ttdn_security.group_role_auditor,r,
+access_van_ban_lien_thong_system,van_ban.lien_thong.system,van_ban.lien_thong,base.group_system,r,
+access_van_ban_lien_thong_clerk,van_ban.lien_thong.clerk,van_ban.lien_thong,ttdn_security.group_role_clerk,r,
+access_van_ban_lien_thong_director,van_ban.lien_thong.director,van_ban.lien_thong,ttdn_security.group_role_director,r,
+access_van_ban_lien_thong_auditor,van_ban.lien_thong.auditor,van_ban.lien_thong,ttdn_security.group_role_auditor,r,

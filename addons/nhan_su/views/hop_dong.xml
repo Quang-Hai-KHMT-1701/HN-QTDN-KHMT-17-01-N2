@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FORM VIEW -->
+    <record id="view_nhan_su_hop_dong_form" model="ir.ui.view">
+        <field name="name">nhan_su.hop_dong.form</field>
+        <field name="model">nhan_su.hop_dong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_terminate" type="object" string="Chấm dứt hợp đồng"
+                            class="btn-danger" invisible="terminated"/>
+                    <button name="action_renew" type="object" string="Gia hạn"
+                            class="btn-primary" invisible="terminated"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,expired,terminated"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Số hợp đồng..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="don_vi_id"/>
+                            <field name="chuc_vu_id"/>
+                            <field name="loai_hop_dong"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end" required="loai_hop_dong == 'xac_dinh_thoi_han'"/>
+                            <field name="terminated" invisible="1"/>
+                            <field name="terminate_date" invisible="not terminated" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Thông tin lương" groups="ttdn_security.group_role_hr,ttdn_security.group_role_payroll,ttdn_security.group_role_auditor">
+                        <field name="luong_co_ban"/>
+                        <field name="he_so_luong"/>
+                        <field name="phu_cap"/>
+                    </group>
+                    <group string="Ghi chú">
+                        <field name="terminate_reason" invisible="not terminated" nolabel="1"/>
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- LIST VIEW -->
+    <record id="view_nhan_su_hop_dong_list" model="ir.ui.view">
+        <field name="name">nhan_su.hop_dong.list</field>
+        <field name="model">nhan_su.hop_dong</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'running'"
+                  decoration-danger="state == 'expired'"
+                  decoration-muted="state == 'terminated'">
+                <field name="name"/>
+                <field name="nhan_vien_id"/>
+                <field name="loai_hop_dong"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_nhan_su_hop_dong_search" model="ir.ui.view">
+        <field name="name">nhan_su.hop_dong.search</field>
+        <field name="model">nhan_su.hop_dong</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="nhan_vien_id"/>
+                <filter name="running" string="Đang hiệu lực" domain="[('state', '=', 'running')]"/>
+                <filter name="expiring" string="Sắp hết hạn (30 ngày)"
+                        domain="[('state', '=', 'running'), ('date_end', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter name="expired" string="Hết hạn" domain="[('state', '=', 'expired')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                    <filter name="group_loai" string="Loại hợp đồng" context="{'group_by': 'loai_hop_dong'}"/>
+                    <filter name="group_don_vi" string="Đơn vị" context="{'group_by': 'don_vi_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_nhan_su_hop_dong" model="ir.actions.act_window">
+        <field name="name">Hợp đồng lao động</field>
+        <field name="res_model">nhan_su.hop_dong</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tạo hợp đồng lao động đầu tiên</p>
+        </field>
+    </record>
+</odoo>

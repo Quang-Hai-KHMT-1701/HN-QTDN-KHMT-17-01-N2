@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bổ sung trường/nút cho Báo giá -->
+    <record id="view_quotation_form_extensions" model="ir.ui.view">
+        <field name="name">qlkh.quotation.form.extensions</field>
+        <field name="model">qlkh.quotation</field>
+        <field name="inherit_id" ref="view_quotation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_send_approval" type="object" string="Gửi duyệt"
+                        invisible="approval_state != 'khong_can'"/>
+                <button name="action_approve_quotation" type="object" string="Duyệt báo giá"
+                        class="btn-primary" invisible="approval_state != 'cho_duyet'"/>
+                <button name="action_reject_quotation" type="object" string="Từ chối"
+                        invisible="approval_state != 'cho_duyet'"/>
+                <button name="action_send_quotation" type="object" string="Gửi báo giá"
+                        invisible="status != 'nhap'"/>
+                <button name="action_tao_hop_dong" type="object" string="Tạo hợp đồng"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Duyệt &amp; phiên bản">
+                    <group>
+                        <field name="revision"/>
+                        <field name="chiet_khau_phan_tram"/>
+                        <field name="approval_state"/>
+                    </group>
+                    <group>
+                        <field name="nguoi_duyet_id"/>
+                        <field name="ngay_duyet"/>
+                        <field name="ly_do_tu_choi"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Bổ sung trường cho Hợp đồng -->
+    <record id="view_contract_form_extensions" model="ir.ui.view">
+        <field name="name">qlkh.contract.form.extensions</field>
+        <field name="model">qlkh.contract</field>
+        <field name="inherit_id" ref="view_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Thanh toán &amp; bảo hành">
+                    <group>
+                        <field name="dieu_khoan_thanh_toan"/>
+                        <field name="tien_do_thanh_toan"/>
+                    </group>
+                    <group>
+                        <field name="bao_hanh_thang"/>
+                        <field name="is_liquidated"/>
+                        <field name="ngay_thanh_ly"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Bổ sung trường NPS cho Lịch sử tương tác -->
+    <record id="view_customer_interaction_form_extensions" model="ir.ui.view">
+        <field name="name">qlkh.customer_interaction.form.extensions</field>
+        <field name="model">qlkh.customer_interaction</field>
+        <field name="inherit_id" ref="view_customer_interaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Đánh giá của khách hàng">
+                    <field name="nps_score"/>
+                    <field name="nps_feedback"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

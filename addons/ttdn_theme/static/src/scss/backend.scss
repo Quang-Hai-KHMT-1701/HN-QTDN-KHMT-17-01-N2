@@ -1,0 +1,116 @@
+// ============================================================
+// TTDN ERP - Chrome backend (navbar, appsbar, systray)
+// ============================================================
+
+:root {
+    --ttdn-chrome-border: #E2E8F0;
+    --ttdn-toggle-hover: rgba(15, 23, 42, 0.07);
+}
+
+.o_main_navbar {
+    border-bottom: 1px solid var(--ttdn-chrome-border) !important;
+}
+
+// Nút chuyển chế độ sáng/tối trên systray
+.ttdn-dark-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 26px;
+    margin: 0 2px;
+    align-self: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    &:hover {
+        background: var(--ttdn-toggle-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #2563EB;
+        outline-offset: 2px;
+    }
+}
+
+// Màu trạng thái trực quan cho các dòng list (Odoo 20 gắn class text-* theo decoration-*)
+.o_list_renderer .o_data_row {
+    &.text-success > td {
+        background-color: rgba(22, 163, 74, 0.07);
+    }
+
+    &.text-warning > td {
+        background-color: rgba(217, 119, 6, 0.08);
+    }
+
+    &.text-danger > td {
+        background-color: rgba(220, 38, 38, 0.07);
+    }
+
+    &.text-info > td {
+        background-color: rgba(37, 99, 235, 0.06);
+    }
+
+    &.text-muted > td {
+        opacity: 0.65;
+    }
+
+    &.text-success > td:first-child {
+        box-shadow: inset 3px 0 0 #16A34A;
+    }
+
+    &.text-warning > td:first-child {
+        box-shadow: inset 3px 0 0 #D97706;
+    }
+
+    &.text-danger > td:first-child {
+        box-shadow: inset 3px 0 0 #DC2626;
+    }
+
+    &.text-info > td:first-child {
+        box-shadow: inset 3px 0 0 #2563EB;
+    }
+}
+
+// Sidebar ứng dụng: giữ tên ứng dụng gọn trong khung
+.mk_apps_sidebar_menu > li > a {
+    .mk_apps_sidebar_name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+// Logo thương hiệu ở chân sidebar: gọn, bo góc
+.mk_apps_sidebar_logo img {
+    max-width: 42px;
+    border-radius: 10px;
+}
+
+// Sidebar ứng dụng: bảng màu TTDN (nền navy, mục đang chọn xanh dương)
+.mk_apps_sidebar_panel {
+    background-color: #1E3A5F;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08);
+
+    .mk_apps_sidebar .mk_apps_sidebar_menu > li > a {
+        color: #CBD5E1;
+    }
+
+    .mk_apps_sidebar .mk_apps_sidebar_menu > li.active > a {
+        background: #2563EB;
+        color: #FFFFFF;
+    }
+
+    .mk_apps_sidebar .mk_apps_sidebar_menu > li:not(.active):hover > a {
+        background: rgba(255, 255, 255, 0.08);
+    }
+}

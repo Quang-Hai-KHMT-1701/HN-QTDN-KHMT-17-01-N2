@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== CLIENT ACTIONS ==================== -->
+
+    <!-- Dashboard tổng quan toàn hệ thống -->
+    <record id="action_ttdn_overview" model="ir.actions.client">
+        <field name="name">Tổng quan</field>
+        <field name="tag">ttdn_overview</field>
+    </record>
+
+    <!-- Dashboard nhân sự (thay action cũ) -->
+    <record id="nhan_su.action_hr_dashboard_new" model="ir.actions.client">
+        <field name="name">Tổng quan nhân sự</field>
+        <field name="tag">nhan_su_dashboard_action</field>
+    </record>
+
+    <!-- Dashboard khách hàng -->
+    <record id="quan_ly_khach_hang.action_crm_dashboard" model="ir.actions.client">
+        <field name="name">Tổng quan khách hàng</field>
+        <field name="tag">crm_dashboard_action</field>
+    </record>
+
+    <!-- Dashboard văn bản -->
+    <record id="quan_ly_van_ban.action_document_dashboard_client" model="ir.actions.client">
+        <field name="name">Tổng quan văn bản</field>
+        <field name="tag">van_ban_dashboard_action</field>
+    </record>
+
+    <!-- Folder explorer -->
+    <record id="quan_ly_van_ban.action_van_ban_folder_explorer" model="ir.actions.client">
+        <field name="name">Thư mục văn bản</field>
+        <field name="tag">folder_explorer</field>
+        <field name="params" eval="{'model': 'van_ban.folder'}"/>
+    </record>
+
+</odoo>

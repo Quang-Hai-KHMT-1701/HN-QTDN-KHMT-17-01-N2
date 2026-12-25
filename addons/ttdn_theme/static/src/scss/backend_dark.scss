@@ -1,0 +1,477 @@
+// ============================================================
+// TTDN ERP - Dark mode (tông xám Chrome)
+// Nạp cuối bundle web.assets_web_dark.
+// ============================================================
+
+:root {
+    --ttdn-chrome-border: #3C4043;
+    --ttdn-toggle-hover: rgba(255, 255, 255, 0.08);
+}
+
+// ------------------------------------------------------------
+// Dashboard tokens
+// ------------------------------------------------------------
+.ttdn-dashboard {
+    --ttdn-primary: #8AB4F8;
+    --ttdn-primary-soft: rgba(138, 180, 248, 0.14);
+    --ttdn-secondary: #8AB4F8;
+    --ttdn-accent: #81C995;
+    --ttdn-bg: #202124;
+    --ttdn-fg: #E8EAED;
+    --ttdn-card: #292A2D;
+    --ttdn-muted: #3C4043;
+    --ttdn-muted-fg: #9AA0A6;
+    --ttdn-border: #3C4043;
+    --ttdn-danger: #F28B82;
+    --ttdn-warning: #FDD663;
+    --ttdn-tip-bg: #E8EAED;
+    --ttdn-tip-fg: #202124;
+    --ttdn-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.45);
+
+    input[type="date"] {
+        color-scheme: dark;
+    }
+
+    .ttdn-alert {
+        background: rgba(242, 139, 130, 0.14);
+        color: #F28B82;
+    }
+
+    .ttdn-filterbar {
+        background: #292A2D;
+        border-color: #3C4043;
+    }
+
+    .ttdn-filter-row-meta {
+        border-top-color: #3C4043;
+    }
+
+    .ttdn-segmented {
+        background: #202124;
+        border: 1px solid #3C4043;
+
+        .ttdn-seg-btn {
+            color: #9AA0A6;
+
+            &.active {
+                background: #3C4043;
+                color: #8AB4F8;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            }
+        }
+    }
+
+    .ttdn-field {
+        select,
+        input[type="date"] {
+            background: #202124;
+            border-color: #3C4043;
+            color: #E8EAED;
+
+            &:focus {
+                border-color: #8AB4F8;
+                box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.22);
+            }
+        }
+    }
+
+    .ttdn-chip {
+        border-color: #3C4043;
+        color: #9AA0A6;
+
+        &:hover:not(:disabled):not(.active) {
+            background: #3C4043;
+            color: #E8EAED;
+        }
+
+        &.active {
+            background: rgba(138, 180, 248, 0.14);
+            border-color: #8AB4F8;
+            color: #8AB4F8;
+        }
+    }
+
+    .ttdn-range {
+        background: #3C4043;
+        color: #E8EAED;
+    }
+
+    .ttdn-donut-track {
+        stroke: #3C4043;
+    }
+
+    .ttdn-legend-chip {
+        border-color: #3C4043;
+        color: #E8EAED;
+
+        &:hover:not(:disabled) {
+            background: #3C4043;
+            border-color: #8AB4F8;
+        }
+
+        b {
+            color: #9AA0A6;
+        }
+    }
+
+    .ttdn-stack-seg:not(:last-child) {
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .ttdn-col-fill {
+        background: #8AB4F8;
+    }
+
+    .ttdn-grid-line {
+        border-top-color: #3C4043;
+    }
+
+    .ttdn-dim-select select {
+        background: #202124;
+        border-color: #3C4043;
+        color: #E8EAED;
+    }
+
+    .ttdn-btn-sm {
+        background: #292A2D;
+        border-color: #3C4043;
+        color: #E8EAED;
+
+        &:hover:not(:disabled) {
+            background: #3C4043;
+        }
+    }
+
+    .ttdn-badge-success {
+        background: rgba(129, 201, 149, 0.16);
+        color: #81C995;
+    }
+
+    .ttdn-badge-warning {
+        background: rgba(253, 214, 99, 0.16);
+        color: #FDD663;
+    }
+
+    .ttdn-badge-danger {
+        background: rgba(242, 139, 130, 0.16);
+        color: #F28B82;
+    }
+
+    .ttdn-badge-info {
+        background: rgba(138, 180, 248, 0.16);
+        color: #8AB4F8;
+    }
+
+    .ttdn-badge-secret {
+        background: rgba(197, 138, 249, 0.16);
+        color: #C58AF9;
+    }
+
+    .ttdn-badge-muted {
+        background: #3C4043;
+        color: #9AA0A6;
+    }
+
+    .ttdn-delta-up {
+        background: rgba(129, 201, 149, 0.16);
+        color: #81C995;
+    }
+
+    .ttdn-delta-down {
+        background: rgba(242, 139, 130, 0.16);
+        color: #F28B82;
+    }
+
+    .ttdn-delta-warning {
+        background: rgba(253, 214, 99, 0.16);
+        color: #FDD663;
+    }
+
+    .ttdn-delta-flat {
+        background: #3C4043;
+        color: #9AA0A6;
+    }
+
+    .ttdn-btn-primary {
+        background: #8AB4F8;
+        border-color: #8AB4F8;
+        color: #202124;
+
+        &:hover {
+            background: #AECBFA;
+            border-color: #AECBFA;
+        }
+    }
+
+    .ttdn-bar-track {
+        background: #3C4043;
+    }
+
+    .ttdn-bar-green {
+        background: #81C995;
+    }
+
+    .ttdn-bar-navy {
+        background: #C58AF9;
+    }
+
+    .ttdn-bar-warning {
+        background: #FDD663;
+    }
+
+    .ttdn-bar-danger {
+        background: #F28B82;
+    }
+
+    .ttdn-bar-muted {
+        background: #9AA0A6;
+    }
+
+    .ttdn-tl-body {
+        border-left-color: #3C4043;
+    }
+
+    .ttdn-avatar {
+        background: #8AB4F8;
+        color: #202124;
+    }
+
+    .ttdn-tree-item.active {
+        background: rgba(138, 180, 248, 0.14);
+        color: #8AB4F8;
+    }
+
+    th {
+        background: #292A2D;
+    }
+
+    td {
+        border-bottom-color: rgba(232, 234, 237, 0.08);
+    }
+
+    tbody tr:hover {
+        background: rgba(232, 234, 237, 0.05);
+    }
+}
+
+// ------------------------------------------------------------
+// Vài chỉnh sửa chung cho backend tối
+// ------------------------------------------------------------
+.o_web_client {
+    .mk_apps_sidebar_panel {
+        background-color: #1B1C1F;
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+
+        .mk_apps_sidebar .mk_apps_sidebar_menu > li > a {
+            color: #BDC1C6;
+        }
+
+        .mk_apps_sidebar .mk_apps_sidebar_menu > li.active > a {
+            background: #2563EB;
+            color: #FFFFFF;
+        }
+
+        .mk_apps_sidebar .mk_apps_sidebar_menu > li:not(.active):hover > a {
+            background: rgba(255, 255, 255, 0.06);
+        }
+    }
+}
+
+// ------------------------------------------------------------
+// Các thành phần giao diện chung trong chế độ tối
+// ------------------------------------------------------------
+.o_web_client {
+    .o_list_renderer .o_list_table {
+        --table-bg: #292A2D;
+
+        th {
+            background-color: #292A2D;
+            color: #9AA0A6;
+        }
+
+        tbody tr:hover > td {
+            background-color: #35363A;
+        }
+    }
+
+    .o_form_view .o_form_sheet {
+        background-color: #292A2D;
+        border-color: #3C4043;
+    }
+
+    .modal-content,
+    .dropdown-menu,
+    .o-dropdown--menu {
+        background-color: #292A2D;
+        color: #E8EAED;
+    }
+
+    .form-control,
+    .o_input {
+        background-color: #202124;
+        color: #E8EAED;
+        border-color: #3C4043;
+    }
+
+    .o_control_panel {
+        background-color: #202124;
+        color: #E8EAED;
+    }
+
+    .breadcrumb {
+        background-color: transparent;
+    }
+
+    .nav-tabs {
+        background-color: transparent;
+        border-color: #3C4043;
+
+        .nav-link {
+            color: #9AA0A6;
+
+            &.active {
+                background-color: #292A2D;
+                color: #E8EAED;
+                border-color: #3C4043;
+            }
+        }
+    }
+
+    .btn-light,
+    .btn-secondary {
+        background-color: #3C4043;
+        border-color: #3C4043;
+        color: #E8EAED;
+    }
+
+    // Thanh tìm kiếm & nút tuỳ chọn tìm kiếm
+    .o_searchview {
+        background-color: #292A2D !important;
+        border-color: #3C4043 !important;
+        color: #E8EAED !important;
+
+        input {
+            background: transparent !important;
+            color: #E8EAED !important;
+        }
+
+        .o_searchview_icon {
+            color: #9AA0A6 !important;
+        }
+
+        .o_searchview_facet {
+            background-color: #3C4043;
+            border-color: #4A4D51;
+            color: #E8EAED;
+        }
+
+        .o_searchview_facet_label {
+            background-color: #3C4043 !important;
+            color: #E8EAED !important;
+        }
+    }
+
+    .o_searchview_dropdown_toggler {
+        background-color: transparent !important;
+        border-color: #3C4043 !important;
+        color: #E8EAED !important;
+    }
+
+    // Nút tròn (kebab "...") trong control panel
+    .o_control_panel .o_btn_circle {
+        color: #E8EAED !important;
+
+        &::before {
+            background-color: #3C4043 !important;
+        }
+    }
+
+    // ===== Thảo luận (mail) =====
+    .o-mail-MessagingMenu,
+    .o-mail-DiscussSidebar,
+    .o-mail-DiscussContent,
+    .o-mail-ChatWindow,
+    .o-mail-DiscussApp-sidebar {
+        background-color: #292A2D !important;
+    }
+
+    .o-mail-NotificationItem:hover {
+        background-color: #35363A !important;
+    }
+
+    .o_notification {
+        background-color: #292A2D !important;
+        color: #E8EAED !important;
+        border-color: #3C4043 !important;
+    }
+
+    // ===== Lịch (FullCalendar) =====
+    .o_calendar_container,
+    .o_calendar_renderer,
+    .o_calendar_sidepanel_container {
+        background-color: #202124 !important;
+    }
+
+    .fc-scroller-harness {
+        background-color: transparent !important;
+    }
+
+    .fc {
+        --fc-page-bg-color: #202124;
+        --fc-border-color: #3C4043;
+        --fc-neutral-bg-color: #292A2D;
+        --fc-today-bg-color: rgba(138, 180, 248, 0.12);
+        --fc-non-business-color: rgba(255, 255, 255, 0.03);
+
+        .fc-scrollgrid,
+        .fc-daygrid-day,
+        .fc-col-header-cell,
+        .fc-timegrid-slot {
+            background-color: #202124;
+        }
+
+        .fc-col-header-cell-cushion,
+        .fc-daygrid-day-number,
+        .fc-timegrid-slot-label-cushion {
+            color: #9AA0A6;
+        }
+    }
+
+    .o_current_week {
+        background-color: #3C4043 !important;
+        color: #E8EAED !important;
+    }
+
+    // ===== Ứng dụng (apps store) =====
+    .o_search_panel .list-group-item {
+        background-color: transparent !important;
+        color: #E8EAED !important;
+    }
+
+    .o_card_record {
+        background-color: #292A2D !important;
+
+        .o_app_name,
+        .text-muted {
+            color: #E8EAED !important;
+        }
+    }
+
+    // ===== Cài đặt =====
+    .o_setting_container {
+        .settings {
+            background-color: #292A2D !important;
+            border-color: #3C4043 !important;
+        }
+
+        .app_name,
+        h2 {
+            color: #E8EAED !important;
+        }
+
+        .o_field_boolean,
+        .o_field_color {
+            background-color: transparent !important;
+        }
+    }
+}

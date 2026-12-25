@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_quotation" model="ir.actions.report">
+        <field name="name">Báo giá</field>
+        <field name="model">qlkh.quotation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">quan_ly_khach_hang.report_quotation</field>
+        <field name="print_report_name">'Bao gia'</field>
+        <field name="binding_model_id" ref="model_qlkh_quotation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_quotation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">BÁO GIÁ</h3>
+                        <p>
+                            Số báo giá: <b t-out="o.name"/> – Ngày:
+                            <span t-field="o.date"/>
+                        </p>
+                        <p>Kính gửi: <b t-out="o.customer_id.name"/></p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Mô tả</th>
+                                    <th class="text-end">Số lượng</th>
+                                    <th class="text-end">Đơn giá</th>
+                                    <th class="text-end">VAT</th>
+                                    <th class="text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td t-out="line.description"/>
+                                        <td class="text-end" t-out="line.quantity"/>
+                                        <td class="text-end"><span t-field="line.unit_price" t-options="{'widget': 'monetary'}"/></td>
+                                        <td class="text-end" t-out="line.vat_rate"/>
+                                        <td class="text-end"><span t-field="line.price_total" t-options="{'widget': 'monetary'}"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td colspan="4" class="text-end">TỔNG CỘNG</td>
+                                    <td class="text-end"><span t-field="o.quotation_value" t-options="{'widget': 'monetary'}"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p>
+                            <b>Điều khoản:</b>
+                            <span t-if="o.note" t-out="o.note"/>
+                            <span t-else="">Báo giá có hiệu lực 30 ngày kể từ ngày lập.</span>
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>Khách hàng xác nhận</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>Người lập báo giá</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

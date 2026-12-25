@@ -5,7 +5,7 @@
     <record id="action_van_ban_den" model="ir.actions.act_window">
         <field name="name">Văn bản đến</field>
         <field name="res_model">van_ban_den</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Thêm văn bản đến đầu tiên
@@ -17,7 +17,7 @@
     <record id="action_van_ban_di" model="ir.actions.act_window">
         <field name="name">Văn bản đi</field>
         <field name="res_model">van_ban_di</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Thêm văn bản đi đầu tiên
@@ -29,7 +29,7 @@
     <record id="action_loai_van_ban" model="ir.actions.act_window">
         <field name="name">Loại văn bản</field>
         <field name="res_model">loai_van_ban</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Thêm loại văn bản đầu tiên
@@ -41,7 +41,7 @@
     <record id="action_van_ban_document" model="ir.actions.act_window">
         <field name="name">Tất cả văn bản</field>
         <field name="res_model">van_ban.document</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
         <field name="search_view_id" ref="van_ban_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
@@ -54,7 +54,7 @@
     <record id="action_van_ban_folder_main" model="ir.actions.act_window">
         <field name="name">Thư mục văn bản</field>
         <field name="res_model">van_ban.folder</field>
-        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_mode">kanban,list,form</field>
         <field name="view_id" ref="view_van_ban_folder_kanban"/>
         <field name="search_view_id" ref="van_ban_folder_search"/>
         <field name="context" eval="{'search_default_group_by_kanban_group': 1, 'default_group_by': 'kanban_group'}"/>
@@ -77,7 +77,7 @@
     <record id="action_van_ban_routing" model="ir.actions.act_window">
         <field name="name">Quy trình xử lý</field>
         <field name="res_model">van_ban.routing</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form,pivot,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Tạo quy trình xử lý văn bản

@@ -1,0 +1,14 @@
+// Chỉ nạp trong bundle tối (web.assets_web_dark): khởi tạo bảng màu tối
+// TRƯỚC khi web biên dịch primary_variables và các component.
+$o-webclient-color-scheme: dark;
+
+// Đảo thang xám theo tông xám Chrome
+$o-gray-100: #202124;
+$o-gray-200: #292A2D;
+$o-gray-300: #3C4043;
+$o-gray-400: #5F6368;
+$o-gray-500: #80868B;
+$o-gray-600: #9AA0A6;
+$o-gray-700: #BDC1C6;
+$o-gray-800: #DADCE0;
+$o-gray-900: #E8EAED;

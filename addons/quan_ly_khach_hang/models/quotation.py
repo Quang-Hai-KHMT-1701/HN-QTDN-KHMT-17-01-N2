@@ -11,6 +11,7 @@ _logger = logging.getLogger(__name__)
 class Quotation(models.Model):
     _name = 'qlkh.quotation'
     _description = 'Báo giá khách hàng'
+    _inherit = ['ttdn.audit.mixin']
 
     name = fields.Char('Số báo giá', required=True, default=lambda self: self._get_default_name())
     customer_id = fields.Many2one('qlkh.customer', string='Khách hàng', required=True)
@@ -39,7 +40,7 @@ class Quotation(models.Model):
         store=True
     )
 
-    _sql_constraints = [('name_unique', 'unique(name)', 'Số báo giá phải là duy nhất!')]
+    _name_unique = models.Constraint('UNIQUE(name)', 'Số báo giá phải là duy nhất!')
 
     @api.depends('line_ids.price_total')
     def _compute_quotation_value(self):
@@ -64,11 +65,17 @@ class Quotation(models.Model):
         count = self.search_count([('name', 'ilike', f'BG-{date_str}%')]) + 1
         return f'BG-{date_str}-{count:03d}'
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
+        quotations = self.browse()
+        for vals in vals_list:
+            quotations |= self._create_one(vals)
+        return quotations
+
+    def _create_one(self, vals):
         if not vals.get('name'):
             vals['name'] = self._get_default_name()
-        quotation = super().create(vals)
+        quotation = super(Quotation, self).create([vals])
         try:
             quotation._ensure_linked_document()
         except Exception as e:

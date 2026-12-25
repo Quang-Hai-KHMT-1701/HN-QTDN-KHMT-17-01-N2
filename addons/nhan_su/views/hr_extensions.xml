@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== ONBOARDING / OFFBOARDING ==================== -->
+    <record id="view_nhan_su_onboarding_list" model="ir.ui.view">
+        <field name="name">nhan_su.onboarding.list</field>
+        <field name="model">nhan_su.onboarding</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'" decoration-warning="state == 'in_progress'" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="nhan_vien_id"/>
+                <field name="loai"/>
+                <field name="date"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_onboarding_form" model="ir.ui.view">
+        <field name="name">nhan_su.onboarding.form</field>
+        <field name="model">nhan_su.onboarding</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Bắt đầu" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Hoàn tất" class="btn-success"
+                            invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="loai"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="task_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="responsible_id" options="{'no_create': True}"/>
+                            <field name="deadline"/>
+                            <field name="done"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Ghi chú..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_onboarding_search" model="ir.ui.view">
+        <field name="name">nhan_su.onboarding.search</field>
+        <field name="model">nhan_su.onboarding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <filter name="vao" string="Hội nhập" domain="[('loai', '=', 'vao')]"/>
+                <filter name="ra" string="Rời đi" domain="[('loai', '=', 'ra')]"/>
+                <filter name="open" string="Đang mở" domain="[('state', '!=', 'done')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'state'}"/>
+                    <filter name="group_loai" string="Loại" context="{'group_by': 'loai'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_onboarding" model="ir.actions.act_window">
+        <field name="name">Hội nhập / Rời đi</field>
+        <field name="res_model">nhan_su.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tạo quy trình hội nhập hoặc rời đi đầu tiên</p>
+        </field>
+    </record>
+
+    <!-- ==================== GIẤY TỜ / HỒ SƠ PHÁP LÝ ==================== -->
+    <record id="view_nhan_su_giay_to_list" model="ir.ui.view">
+        <field name="name">nhan_su.giay_to.list</field>
+        <field name="model">nhan_su.giay_to</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired'" decoration-warning="state == 'expiring'" decoration-success="state == 'valid'">
+                <field name="nhan_vien_id"/>
+                <field name="loai"/>
+                <field name="so_giay_to"/>
+                <field name="ngay_cap"/>
+                <field name="ngay_het_han"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_giay_to_form" model="ir.ui.view">
+        <field name="name">nhan_su.giay_to.form</field>
+        <field name="model">nhan_su.giay_to</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="loai"/>
+                            <field name="so_giay_to"/>
+                        </group>
+                        <group>
+                            <field name="ngay_cap"/>
+                            <field name="ngay_het_han"/>
+                            <field name="state" widget="badge"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="ghi_chu" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_giay_to_search" model="ir.ui.view">
+        <field name="name">nhan_su.giay_to.search</field>
+        <field name="model">nhan_su.giay_to</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <field name="loai"/>
+                <filter name="expiring" string="Sắp hết hạn" domain="[('state', '=', 'expiring')]"/>
+                <filter name="expired" string="Hết hạn" domain="[('state', '=', 'expired')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_loai" string="Loại giấy tờ" context="{'group_by': 'loai'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_giay_to" model="ir.actions.act_window">
+        <field name="name">Giấy tờ &amp; hồ sơ pháp lý</field>
+        <field name="res_model">nhan_su.giay_to</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <!-- ==================== BẢNG CÔNG ==================== -->
+    <record id="view_nhan_su_bang_cong_list" model="ir.ui.view">
+        <field name="name">nhan_su.bang_cong.list</field>
+        <field name="model">nhan_su.bang_cong</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="ngay_cong &lt; ngay_cong_chuan">
+                <field name="nhan_vien_id"/>
+                <field name="thang"/>
+                <field name="nam"/>
+                <field name="ngay_cong_chuan"/>
+                <field name="ngay_cong"/>
+                <field name="gio_lam"/>
+                <field name="gio_tang_ca"/>
+                <field name="ngay_nghi_phep"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_bang_cong_form" model="ir.ui.view">
+        <field name="name">nhan_su.bang_cong.form</field>
+        <field name="model">nhan_su.bang_cong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_recompute" type="object" string="Tính lại" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nhan_vien_id" options="{'no_create': True}"/>
+                            <field name="thang"/>
+                            <field name="nam"/>
+                            <field name="ngay_cong_chuan"/>
+                        </group>
+                        <group>
+                            <field name="ngay_cong"/>
+                            <field name="gio_lam"/>
+                            <field name="gio_tang_ca"/>
+                            <field name="ngay_nghi_phep"/>
+                        </group>
+                    </group>
+                    <field name="ghi_chu" placeholder="Ghi chú..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nhan_su_bang_cong_search" model="ir.ui.view">
+        <field name="name">nhan_su.bang_cong.search</field>
+        <field name="model">nhan_su.bang_cong</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="nhan_vien_id"/>
+                <filter name="this_month" string="Tháng này"
+                        domain="[('thang', '=', str(context_today().month)), ('nam', '=', context_today().year)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_nhan_vien" string="Nhân viên" context="{'group_by': 'nhan_vien_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_bang_cong" model="ir.actions.act_window">
+        <field name="name">Bảng công</field>
+        <field name="res_model">nhan_su.bang_cong</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <record id="view_nhan_su_bang_cong_wizard_form" model="ir.ui.view">
+        <field name="name">nhan_su.bang_cong.wizard.form</field>
+        <field name="model">nhan_su.bang_cong.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tổng hợp bảng công">
+                <group>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Tổng hợp" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_bang_cong_wizard" model="ir.actions.act_window">
+        <field name="name">Tổng hợp bảng công</field>
+        <field name="res_model">nhan_su.bang_cong.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ==================== MENU ==================== -->
+    <menuitem id="menu_nhan_su_onboarding" name="Hội nhập / Rời đi" parent="menu_root"
+              action="action_nhan_su_onboarding" sequence="5"/>
+    <menuitem id="menu_nhan_su_giay_to" name="Giấy tờ &amp; hồ sơ pháp lý" parent="menu_root"
+              action="action_nhan_su_giay_to" sequence="6"/>
+    <menuitem id="menu_nhan_su_bang_cong" name="Bảng công" parent="menu_root"
+              action="action_nhan_su_bang_cong" sequence="7"/>
+    <menuitem id="menu_nhan_su_bang_cong_generate" name="Tổng hợp bảng công" parent="menu_nhan_su_bang_cong"
+              action="action_nhan_su_bang_cong_wizard" sequence="1"/>
+</odoo>

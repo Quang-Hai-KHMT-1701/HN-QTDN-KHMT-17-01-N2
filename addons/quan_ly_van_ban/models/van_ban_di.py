@@ -9,7 +9,7 @@ class VanBanDi(models.Model):
     _description = 'Bảng chứa thông tin văn bản đi'
     _rec_name = 'ten_van_ban'
     _order = 'ngay_di DESC'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'ttdn.audit.mixin']
 
     document_id = fields.Many2one('van_ban.document', string='Văn bản gốc', required=True, ondelete='cascade')
 

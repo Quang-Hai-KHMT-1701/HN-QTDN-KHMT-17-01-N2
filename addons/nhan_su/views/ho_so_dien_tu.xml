@@ -32,13 +32,13 @@
             <field name="name">ho_so_dien_tu.tree</field>
             <field name="model">nhan_su.ho_so_dien_tu</field>
             <field name="arch" type="xml">
-                <tree>
+                <list>
                     <field name="ho_so"/>
                     <field name="nhan_vien_id"/>
                     <field name="loai_ho_so"/>
                     <field name="ten_file"/>
                     <field name="ngay_dang_tai"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -55,7 +55,7 @@
                     <field name="ten_file"/>
                     <field name="ngay_dang_tai"/>
                     <templates>
-                        <t t-name="kanban-box">
+                        <t t-name="card">
                             <div class="oe_kanban_global_click">
                                 <div class="oe_kanban_details">
                                     <strong><field name="ho_so"/></strong>
@@ -91,7 +91,7 @@
                     <filter name="filter_hop_dong" string="Hợp đồng lao động" domain="[('loai_ho_so','=','hop_dong_lao_dong')]"/>
                     <separator/>
                     <filter name="filter_recent" string="30 ngày gần đây" domain="[('ngay_dang_tai','>=', context_today - 30)]"/>
-                    <group expand="0" string="Nhóm theo">
+                    <group>
                         <filter name="group_by_nhan_vien" string="Nhân viên" context="{'group_by':'nhan_vien_id'}"/>
                         <filter name="group_by_loai_ho_so" string="Loại hồ sơ" context="{'group_by':'loai_ho_so'}"/>
                     </group>
@@ -103,7 +103,7 @@
         <record id="action_ho_so_dien_tu" model="ir.actions.act_window">
             <field name="name">Hồ sơ điện tử</field>
             <field name="res_model">nhan_su.ho_so_dien_tu</field>
-            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_mode">kanban,list,form</field>
             <field name="search_view_id" ref="ho_so_dien_tu_search"/>
         </record>
     </data>

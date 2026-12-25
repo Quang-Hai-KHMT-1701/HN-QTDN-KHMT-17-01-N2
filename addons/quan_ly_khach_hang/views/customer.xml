@@ -41,15 +41,15 @@
                             <field name="revenue_total" readonly="1" widget="monetary"/>
                         </group>
                         <notebook>
-                            <page string="Sản phẩm/Dịch vụ" attrs="{'invisible': [('product_ids', '=', False)]}">
+                            <page string="Sản phẩm/Dịch vụ" invisible="not product_ids">
                                 <field name="product_ids">
-                                    <tree editable="bottom">
+                                    <list editable="bottom">
                                         <field name="name"/>
                                         <field name="code"/>
                                         <field name="device_type"/>
                                         <field name="list_price" widget="monetary"/>
                                         <field name="active"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </page>
                         </notebook>
@@ -62,7 +62,7 @@
             <field name="name">qlkh.customer.tree</field>
             <field name="model">qlkh.customer</field>
             <field name="arch" type="xml">
-                <tree decoration-success="status=='thanh_cong'" decoration-danger="status=='that_bai'" decoration-warning="status=='dam_phan'">
+                <list decoration-success="status=='thanh_cong'" decoration-danger="status=='that_bai'" decoration-warning="status=='dam_phan'" decoration-muted="status == 'tiem_nang'" decoration-info="status in ['da_xac_thuc', 'dang_tu_van']">
                     <field name="name"/>
                     <field name="code"/>
                     <field name="customer_type"/>
@@ -70,13 +70,13 @@
                     <field name="expected_revenue" widget="monetary"/>
                     <field name="nhan_vien_phu_trach_id"/>
                     <field name="revenue_total" widget="monetary"/>
-                </tree>
+                </list>
             </field>
         </record>
         <record id="action_customer" model="ir.actions.act_window">
             <field name="name">Khách hàng</field>
             <field name="res_model">qlkh.customer</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
     </data>
 </odoo>

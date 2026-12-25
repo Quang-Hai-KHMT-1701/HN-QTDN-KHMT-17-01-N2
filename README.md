@@ -37,23 +37,23 @@ Khi thấy `HTTP service running`, mở [trang đăng nhập Odoo](http://localh
 
 Chạy các lệnh sau từ thư mục repo. Nếu đã clone trước khi có bộ script này, chạy `git pull --ff-only` để lấy bản mới.
 
-| Lệnh | Công dụng |
-| --- | --- |
-| [`./start.sh`](start.sh) | Cài các thành phần còn thiếu khi cần và chạy Odoo trong Terminal. |
-| [`./status.sh`](status.sh) | Xem Odoo đang chạy, đang khởi tạo hay đã dừng. |
-| [`./stop.sh`](stop.sh) | Dừng phiên Odoo của repo này. Có thể chạy từ một Terminal Ubuntu khác. |
-| [`./restart.sh`](restart.sh) | Dừng phiên hiện tại rồi khởi động lại Odoo trong Terminal. |
+| Lệnh                         | Công dụng                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| [`./start.sh`](start.sh)     | Cài các thành phần còn thiếu khi cần và chạy Odoo trong Terminal.       |
+| [`./status.sh`](status.sh)   | Xem Odoo đang chạy, đang khởi tạo hay đã dừng.                           |
+| [`./stop.sh`](stop.sh)       | Dừng phiên Odoo của repo này. Có thể chạy từ một Terminal Ubuntu khác. |
+| [`./restart.sh`](restart.sh) | Dừng phiên hiện tại rồi khởi động lại Odoo trong Terminal.              |
 
 Dùng `Ctrl+C` trong Terminal đang chạy Odoo hoặc `./stop.sh` trước khi đóng cửa sổ. Nếu đã đóng cửa sổ mà Odoo vẫn chạy, mở lại Ubuntu, vào thư mục repo và chạy `./stop.sh`. PostgreSQL và dữ liệu thực hành vẫn sẵn sàng cho lần chạy sau.
 
 ## Module thực hành
 
-| Module | Nội dung |
-| --- | --- |
-| [Nhân sự](addons/nhan_su) | Quản lý hồ sơ nhân viên, đơn vị, chức vụ, lịch sử công tác và chứng chỉ. |
-| [Quản lý văn bản](addons/quan_ly_van_ban) | Theo dõi văn bản đến, văn bản đi và danh mục loại văn bản. |
-| [Auto Backup](addons/auto_backup) | Cấu hình lịch sao lưu cơ sở dữ liệu vào máy cục bộ hoặc qua SFTP. |
-| [MuK Backend Theme](addons/muk_web_theme) | Giao diện quản trị và thanh điều hướng cho Odoo Community. |
+| Module                                       | Nội dung                                                                                  |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Nhân sự](addons/nhan_su)                   | Quản lý hồ sơ nhân viên, đơn vị, chức vụ, lịch sử công tác và chứng chỉ. |
+| [Quản lý văn bản](addons/quan_ly_van_ban) | Theo dõi văn bản đến, văn bản đi và danh mục loại văn bản.                    |
+| [Auto Backup](addons/auto_backup)             | Cấu hình lịch sao lưu cơ sở dữ liệu vào máy cục bộ hoặc qua SFTP.             |
+| [MuK Backend Theme](addons/muk_web_theme)     | Giao diện quản trị và thanh điều hướng cho Odoo Community.                         |
 
 ## Cập nhật bản đã cài
 
@@ -71,11 +71,11 @@ Nếu chỉ sửa một module trong đồ án, truyền tên module đó cho `-
 
 ## Xử lý lỗi thường gặp
 
-| Triệu chứng | Cách kiểm tra |
-| --- | --- |
-| Cổng `8069` đang được dùng | Thử `./status.sh` và `./stop.sh` trong thư mục repo đang chạy Odoo. Nếu cổng thuộc ứng dụng khác, đổi `http_port` trong `odoo-wsl.conf` rồi dùng cổng mới trên trình duyệt. |
-| Odoo báo lỗi kết nối PostgreSQL | Trong Ubuntu, chạy `pg_isready`. Nếu dịch vụ chưa chạy, dùng `sudo systemctl start postgresql`. |
-| Ubuntu báo chưa chạy systemd | Kiểm tra distro đang dùng WSL 2 và làm theo [hướng dẫn bật systemd](https://learn.microsoft.com/windows/wsl/systemd). |
+| Triệu chứng                       | Cách kiểm tra                                                                                                                                                                                          |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cổng `8069` đang được dùng  | Thử `./status.sh` và `./stop.sh` trong thư mục repo đang chạy Odoo. Nếu cổng thuộc ứng dụng khác, đổi `http_port` trong `odoo-wsl.conf` rồi dùng cổng mới trên trình duyệt. |
+| Odoo báo lỗi kết nối PostgreSQL | Trong Ubuntu, chạy `pg_isready`. Nếu dịch vụ chưa chạy, dùng `sudo systemctl start postgresql`.                                                                                               |
+| Ubuntu báo chưa chạy systemd     | Kiểm tra distro đang dùng WSL 2 và làm theo [hướng dẫn bật systemd](https://learn.microsoft.com/windows/wsl/systemd).                                                                            |
 
 <details>
 <summary>Dùng PostgreSQL trong Docker</summary>
