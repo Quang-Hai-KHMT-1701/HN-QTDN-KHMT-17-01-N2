@@ -66,12 +66,3 @@ access_van_ban_document_user_delegate,van_ban.document.user.delegate,van_ban.doc
 access_van_ban_approval_user_write,van_ban.approval.user.write,van_ban.approval,base.group_user,u,"[('approver_user_id', '=', user.id)]"
 access_van_ban_approval_user_delegate,van_ban.approval.user.delegate,van_ban.approval,base.group_user,u,"[('delegate_user_id', '=', user.id)]"
 access_van_ban_routing_user_write,van_ban.routing.user.write,van_ban.routing,base.group_user,u,"[('assigned_to.user_id', '=', user.id)]"
-access_van_ban_delegation_system,van_ban.delegation.system,van_ban.delegation,base.group_system,crud,
-access_van_ban_delegation_user,van_ban.delegation.user,van_ban.delegation,base.group_user,crud,"['|', ('from_user_id', '=', user.id), ('to_user_id', '=', user.id)]"
-access_van_ban_delegation_manager,van_ban.delegation.manager,van_ban.delegation,ttdn_security.group_role_manager,r,
-access_van_ban_delegation_director,van_ban.delegation.director,van_ban.delegation,ttdn_security.group_role_director,r,
-access_van_ban_delegation_auditor,van_ban.delegation.auditor,van_ban.delegation,ttdn_security.group_role_auditor,r,
-access_van_ban_lien_thong_system,van_ban.lien_thong.system,van_ban.lien_thong,base.group_system,r,
-access_van_ban_lien_thong_clerk,van_ban.lien_thong.clerk,van_ban.lien_thong,ttdn_security.group_role_clerk,r,
-access_van_ban_lien_thong_director,van_ban.lien_thong.director,van_ban.lien_thong,ttdn_security.group_role_director,r,
-access_van_ban_lien_thong_auditor,van_ban.lien_thong.auditor,van_ban.lien_thong,ttdn_security.group_role_auditor,r,

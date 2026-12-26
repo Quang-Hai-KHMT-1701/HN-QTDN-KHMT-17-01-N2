@@ -35,8 +35,6 @@
                             class="btn-primary" invisible="status != 'approved'"/>
                     <button name="action_archive_document" type="object" string="Lưu trữ"
                             invisible="status not in ['approved', 'published']"/>
-                    <button name="action_send_lien_thong" type="object" string="Gửi liên thông"
-                            class="btn-secondary" invisible="status not in ['approved', 'published']"/>
                     <button name="%(quan_ly_van_ban.action_van_ban_pdf_wizard)d" type="action" string="Công cụ PDF"
                             class="btn-secondary" invisible="not file"
                             context="{'default_document_id': id}"/>

@@ -475,3 +475,50 @@
         }
     }
 }
+
+// ------------------------------------------------------------
+// Chatbot widget (tông xám Chrome)
+// ------------------------------------------------------------
+.ttdn-chatbot-root {
+    --ttdn-chat-bg: #292A2D;
+    --ttdn-chat-fg: #E8EAED;
+    --ttdn-chat-muted: #9AA0A6;
+    --ttdn-chat-border: #3C4043;
+    --ttdn-chat-soft: #202124;
+    --ttdn-chat-user: #8AB4F8;
+    --ttdn-chat-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+    .ttdn-chatbot-bubble.is-user {
+        color: #202124;
+    }
+
+    .ttdn-chatbot-messages,
+    .ttdn-chatbot-suggestions {
+        background: #202124;
+    }
+
+    .ttdn-chatbot-action {
+        color: #8AB4F8;
+
+        &:hover {
+            color: #202124;
+        }
+    }
+
+    .ttdn-chatbot-warn {
+        background: rgba(253, 214, 99, 0.14);
+        border-bottom-color: #3C4043;
+        color: #FDD663;
+    }
+
+    .ttdn-chatbot-fab {
+        border-color: #3C4043;
+        background: #8AB4F8;
+        color: #202124;
+
+        &:hover {
+            background: #AECBFA;
+            border-color: #AECBFA;
+        }
+    }
+}

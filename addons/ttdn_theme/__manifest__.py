@@ -37,6 +37,7 @@
         'data/menus.xml',
         'views/login_templates.xml',
         'views/layout_templates.xml',
+        'views/chatbot_log_views.xml',
     ],
     'assets': {
         'web._assets_primary_variables': [
@@ -49,6 +50,7 @@
         'web.assets_backend': [
             'ttdn_theme/static/src/scss/backend.scss',
             'ttdn_theme/static/src/scss/dashboard.scss',
+            'ttdn_theme/static/src/scss/chatbot.scss',
             'ttdn_theme/static/src/js/**/*.js',
             'ttdn_theme/static/src/xml/**/*.xml',
         ],

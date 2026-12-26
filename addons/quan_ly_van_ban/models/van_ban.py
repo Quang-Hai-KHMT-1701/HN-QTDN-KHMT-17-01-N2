@@ -333,14 +333,6 @@ class VanBan(models.Model):
             or a.approver_id.user_id == user
             or a.delegate_user_id == user
         )
-        if direct:
-            return direct
-        # Người duyệt đang ủy quyền cho user hiện tại
-        delegators = self.env['van_ban.delegation']._get_delegators(user)
-        if delegators:
-            return lines.filtered(
-                lambda a: a.approver_user_id in delegators or a.approver_id.user_id in delegators
-            )
         return direct
 
     @api.depends('approval_ids.status', 'approval_ids.level')
@@ -507,39 +499,6 @@ class VanBan(models.Model):
             'note': f'Tiêu hủy văn bản: {reason}',
         })
         self.message_post(body=_('Văn bản đã bị tiêu hủy: %s') % reason)
-
-    def action_send_lien_thong(self):
-        """Gửi văn bản sang hệ thống liên thông (demo) và ghi nhật ký."""
-        self.ensure_one()
-        LienThong = self.env['van_ban.lien_thong'].sudo()
-        endpoint = self.env['ir.config_parameter'].sudo().get_str(
-            'quan_ly_van_ban.lien_thong_url'
-        ) or 'http://127.0.0.1:8069/lien_thong/demo/receive'
-        payload = {
-            'ten_van_ban': self.name,
-            'so_hieu': self.so_ky_hieu or '',
-            'trich_yeu': self.trich_yeu or '',
-            'noi_gui': self.co_quan_ban_hanh or '',
-            'noi_nhan': self.noi_nhan or '',
-            'nguoi_ky': self.nguoi_ky or '',
-            'ngay_ban_hanh': str(self.ngay_ban_hanh or fields.Date.today()),
-        }
-        vals = {
-            'document_id': self.id,
-            'direction': 'send',
-            'partner': self.co_quan_ban_hanh or '',
-            'endpoint': endpoint,
-            'payload': json.dumps(payload, ensure_ascii=False),
-        }
-        try:
-            response = requests.post(endpoint, json=payload, timeout=10)
-            response.raise_for_status()
-            vals['state'] = 'success'
-        except Exception as e:  # noqa: BLE001
-            vals['state'] = 'failed'
-            vals['error'] = str(e)
-        LienThong.create(vals)
-        return True
 
     def _ensure_initial_routing(self):
         self.ensure_one()

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTDN ERP | Liên kết Khách hàng - Nhân sự - Văn bản</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#18324a;background:#f4f8fb}
+header{padding:20px 26px 8px}
+h1{margin:0;font-size:28px;color:#10283f}
+header p{margin:6px 0 0;color:#5b7186;max-width:1100px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;padding:14px 22px 24px;max-width:1760px;margin:auto;align-items:start}
+.stage,.panel{background:#fff;border:1px solid #dbe6ef;border-radius:22px;box-shadow:0 6px 24px rgba(16,40,63,.05)}
+.stage{padding:10px}
+.panel{padding:18px;position:sticky;top:10px}
+svg{display:block;width:100%;height:auto}
+.hint{display:flex;gap:8px;flex-wrap:wrap;padding:8px 6px 2px;color:#567;font-size:13px}
+.pill{background:#eef5f9;border:1px solid #d7e6ef;border-radius:999px;padding:6px 10px}
+h2{margin:0 0 10px;font-size:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.fbtn{border:1px solid #d4e3ec;background:#f6fafc;color:#244056;padding:8px 10px;border-radius:11px;cursor:pointer;font:600 13px/1.2 Arial}
+.fbtn:hover{border-color:#7ea8c2}
+.fbtn.active{background:#173f63;color:#fff;border-color:#173f63}
+#detail{border-top:1px solid #deeaef;padding-top:14px;min-height:260px}
+#detail h3{margin:0 0 8px;font-size:19px;color:#123d61}
+#detail p{margin:0 0 10px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;margin:10px 0;font-size:14px}
+.kv div:nth-child(odd){color:#60788a;font-weight:700}
+.box{background:#f7fbfd;border:1px solid #deeaef;border-radius:12px;padding:10px 12px;margin:10px 0}
+.box ul{margin:6px 0 0 18px;padding:0}
+.box li{margin:4px 0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
+.t-ns{background:#fdeaea;color:#9a3333}.t-kh{background:#e8f6ee;color:#1f6a45}.t-vb{background:#fff1dd;color:#9a5b00}.t-flow{background:#eaf1fb;color:#28507e}
+.small{font-size:13px;color:#5f7487}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:8px 8px 2px;font-size:13px;color:#52697d}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px}
+@media(max-width:1180px){main{grid-template-columns:1fr}.panel{position:static}}
+/* svg */
+.node{cursor:pointer}
+.node .card{transition:all .2s ease}
+.node:hover .card{filter:brightness(.985)}
+.node.dim{opacity:.18}
+.node.active .card{stroke-width:3.5;filter:drop-shadow(0 6px 10px rgba(20,50,80,.12))}
+.link{fill:none;stroke:#9bb2c5;stroke-width:2;stroke-linecap:round}
+.link.dim{opacity:.08}
+.link.active{stroke:#1a7f72;stroke-width:3.2;opacity:1}
+.link.flow{stroke-dasharray:7 6}
+#arrow path{fill:#9bb2c5}
+#arrowActive path{fill:#1a7f72}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sơ đồ liên kết Khách hàng - Nhân sự - Văn bản (TTDN ERP)</h1>
+  <p>Bấm vào từng khối để xem chi tiết. Sơ đồ cho thấy: nhân sự dùng dữ liệu nào để chăm sóc khách hàng, chăm sóc qua các bước nào, và văn bản gắn vào đâu trong quá trình đó.</p>
+</header>
+<main>
+  <div class="stage">
+    <svg id="svg" viewBox="0 0 1280 860" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z"/></marker>
+        <marker id="arrowActive" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z"/></marker>
+        <filter id="soft" x="-5%" y="-10%" width="110%" height="130%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#16324a" flood-opacity=".08"/>
+        </filter>
+      </defs>
+      <rect width="1280" height="860" fill="#fbfdff"/>
+      <!-- lanes -->
+      <rect x="35" y="70" width="380" height="740" rx="28" fill="#fcf7f7" stroke="#f0dede"/>
+      <rect x="450" y="70" width="380" height="740" rx="28" fill="#f6fbf8" stroke="#dceee5"/>
+      <rect x="865" y="70" width="380" height="740" rx="28" fill="#fffaf2" stroke="#f1e3c9"/>
+      <text x="225" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#8e3333">NHÂN SỰ</text>
+      <text x="640" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#1f6a4a">KHÁCH HÀNG</text>
+      <text x="1055" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="#a46200">VĂN BẢN</text>
+      <text x="225" y="126" text-anchor="middle" font-size="12.5" fill="#9a6a6a">Ai phụ trách / ai xử lý</text>
+      <text x="640" y="126" text-anchor="middle" font-size="12.5" fill="#5f8a75">Chăm sóc và bán hàng</text>
+      <text x="1055" y="126" text-anchor="middle" font-size="12.5" fill="#b48745">Lưu hồ sơ, duyệt, gửi nhận</text>
+
+      <g id="links"></g>
+      <g id="nodes"></g>
+
+      <!-- flow caption -->
+      <g id="flowCaption">
+        <rect x="330" y="770" width="620" height="58" rx="16" fill="#f2f8fc" stroke="#d8e7f1"/>
+        <text id="flowText" x="640" y="795" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5678">Chọn một khối hoặc một nút lọc để xem luồng liên kết</text>
+        <text id="flowSub" x="640" y="816" text-anchor="middle" font-size="12.5" fill="#607d93">Ví dụ: "Luồng chăm sóc khách hàng" sẽ tô sáng các bước từ Lead đến Hóa đơn.</text>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><span class="dot" style="background:#d96a6a"></span>Nhân sự</span>
+      <span><span class="dot" style="background:#4ea97a"></span>Khách hàng / CRM</span>
+      <span><span class="dot" style="background:#e2a23a"></span>Văn bản</span>
+      <span><span class="dot" style="background:#7ea7cc"></span>Luồng nghiệp vụ</span>
+      <span><span class="dot" style="background:#9bb2c5"></span>Liên kết dữ liệu</span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <h2>Khám phá sơ đồ</h2>
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-filter="all">Tổng quan</button>
+      <button class="fbtn" data-filter="care">Luồng chăm sóc KH</button>
+      <button class="fbtn" data-filter="doclink">Liên kết Văn bản</button>
+      <button class="fbtn" data-filter="hrdata">Dữ liệu NS dùng cho KH</button>
+    </div>
+    <div id="detail">
+      <h3>Tổng quan</h3>
+      <p>Hệ thống có 3 trục chính: <b>Nhân sự</b> (ai làm), <b>Khách hàng</b> (làm cho ai, chăm sóc thế nào), <b>Văn bản</b> (lưu bằng chứng, trình duyệt, gửi nhận).</p>
+      <div class="box"><b>Cách đọc nhanh</b>
+        <ul>
+          <li><span class="tag t-ns">Nhân sự</span> được gán phụ trách khách hàng và được giao xử lý/duyệt văn bản.</li>
+          <li><span class="tag t-kh">Khách hàng</span> đi theo luồng: Lead → Khách hàng → Tương tác/Lịch hẹn/Ticket → Báo giá → Hợp đồng → Hóa đơn.</li>
+          <li><span class="tag t-vb">Văn bản</span> gắn với khách hàng hoặc nhân sự, rồi đi qua luồng xử lý/phê duyệt/ủy quyền/liên thông.</li>
+        </ul>
+      </div>
+      <p class="small">Mẹo: bấm vào một khối để xem “dựa vào đâu”, “ai làm”, “tạo ra cái gì”.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+const nodes = [
+  // NHAN SU
+  {id:'hr', lane:'ns', x:225,y:185,w:250,h:74, type:'hub', title:'Nhân viên (Hồ sơ NS)', sub:'hr.employee', tags:['hrdata','care','doclink'],
+   based:'Hồ sơ cá nhân, đơn vị/phòng ban, chức vụ, hợp đồng lao động, kỹ năng/chứng chỉ.',
+   how:'Là người được gán phụ trách khách hàng; là người xử lý/duyệt văn bản; nhận hoạt động nhắc việc.',
+   out:'Phụ trách KH, xử lý ticket/lịch hẹn, tạo/xử lý/duyệt văn bản.'},
+  {id:'dept', lane:'ns', x:125,y:315,w:170,h:62, type:'data', title:'Đơn vị / Phòng ban', sub:'don_vi', tags:['hrdata'],
+   based:'Cơ cấu tổ chức.', how:'Xác định nhân viên thuộc bộ phận nào.', out:'Giúp phân công đúng người đúng bộ phận.'},
+  {id:'role', lane:'ns', x:325,y:315,w:170,h:62, type:'data', title:'Chức vụ / Vai trò', sub:'chuc_vu + phân quyền', tags:['hrdata','doclink'],
+   based:'Chức vụ, vai trò (văn thư, giám đốc, kiểm toán...).', how:'Quyết định ai được xem/duyệt/xử lý văn bản.', out:'Phân quyền và luồng duyệt.'},
+  {id:'assign', lane:'ns', x:225,y:430,w:250,h:70, type:'action', title:'Phân công phụ trách KH', sub:'nhan_vien_phu_trach_id', tags:['hrdata','care'],
+   based:'Lead/khách hàng mới, năng lực nhân sự, bộ phận.', how:'Gán nhân viên phụ trách cho lead/khách hàng.', out:'Mọi tương tác, báo giá, hợp đồng, hóa đơn đều biết ai chịu trách nhiệm.'},
+  {id:'perf', lane:'ns', x:225,y:555,w:250,h:70, type:'data', title:'Dữ liệu NS hỗ trợ bán hàng', sub:'hồ sơ + lịch sử công tác', tags:['hrdata','care'],
+   based:'Thông tin liên hệ, lịch sử công tác, chứng chỉ, phân công dự án IoT.', how:'Chọn đúng nhân viên tư vấn/triển khai theo nhu cầu khách.', out:'Chăm sóc khách hàng phù hợp hơn.'},
+  {id:'hrdoc', lane:'ns', x:225,y:690,w:250,h:70, type:'action', title:'Nhân sự xử lý/duyệt văn bản', sub:'routing / approval / delegation', tags:['doclink','hrdata'],
+   based:'Văn bản được giao, cấp duyệt, ủy quyền.', how:'Nhân viên nhận xử lý, duyệt, từ chối, hoặc được ủy quyền.', out:'Văn bản chuyển trạng thái: nháp → chờ duyệt → duyệt → phát hành/lưu trữ.'},
+
+  // KHACH HANG
+  {id:'lead', lane:'kh', x:560,y:185,w:150,h:62, type:'data', title:'Lead / Cơ hội', sub:'qlkh.lead', tags:['care'],
+   based:'Tên, liên hệ, công ty, nguồn lead, nhu cầu.', how:'Tiếp nhận lead web/tự nhập, phân công nhân viên phụ trách.', out:'Chuyển thành Khách hàng.'},
+  {id:'customer', lane:'kh', x:730,y:185,w:170,h:62, type:'hub', title:'Khách hàng', sub:'qlkh.customer', tags:['care','doclink','hrdata'],
+   based:'Hồ sơ KH, loại KH, trạng thái, người phụ trách.', how:'Là trung tâm: mọi hoạt động chăm sóc và nhiều văn bản đều gắn vào khách hàng.', out:'Tương tác, lịch hẹn, ticket, báo giá, hợp đồng, hóa đơn, văn bản liên quan.'},
+  {id:'interact', lane:'kh', x:540,y:315,w:160,h:62, type:'action', title:'Tương tác / CSKH', sub:'customer_interaction', tags:['care'],
+   based:'Gọi điện, email, gặp mặt, khiếu nại, ghi chú.', how:'Nhân sự ghi nhận nội dung trao đổi với khách.', out:'Lịch sử chăm sóc, tạo nhắc việc/meeting khi cần.'},
+  {id:'appoint', lane:'kh', x:730,y:315,w:160,h:62, type:'action', title:'Lịch hẹn', sub:'qlkh.appointment', tags:['care'],
+   based:'Nhu cầu gặp, thời gian, nhân viên phụ trách.', how:'Đặt lịch hẹn; có thể tạo báo giá sau lịch hẹn.', out:'Theo dõi lịch chăm sóc, chuyển cơ hội thành báo giá.'},
+  {id:'ticket', lane:'kh', x:640,y:415,w:190,h:62, type:'action', title:'Ticket hỗ trợ', sub:'qlkh.ticket', tags:['care'],
+   based:'Yêu cầu/khiếu nại của khách, hạn xử lý.', how:'Gán nhân viên xử lý, nhắc khi quá hạn SLA.', out:'Giải quyết vấn đề, lưu lịch sử hỗ trợ.'},
+  {id:'quote', lane:'kh', x:560,y:530,w:150,h:62, type:'action', title:'Báo giá', sub:'qlkh.quotation', tags:['care','doclink'],
+   based:'Nhu cầu KH, sản phẩm/dịch vụ IoT, giá.', how:'Nhân sự lập báo giá cho khách hàng.', out:'Có thể chuyển thành hợp đồng; có văn bản báo giá đính kèm.'},
+  {id:'contract', lane:'kh', x:730,y:530,w:160,h:62, type:'action', title:'Hợp đồng', sub:'qlkh.contract', tags:['care','doclink'],
+   based:'Báo giá được chấp thuận, điều khoản, giá trị.', how:'Tạo hợp đồng từ báo giá/khách hàng, theo dõi hạn.', out:'Sinh hóa đơn/nhắc hết hạn; có văn bản hợp đồng đính kèm.'},
+  {id:'invoice', lane:'kh', x:640,y:640,w:190,h:62, type:'action', title:'Hóa đơn', sub:'qlkh.hoa_don', tags:['care'],
+   based:'Hợp đồng/giá trị cần thu.', how:'Theo dõi hóa đơn, nhắc quá hạn.', out:'Hoàn tất dòng tiền sau bán hàng.'},
+
+  // VAN BAN
+  {id:'doc', lane:'vb', x:1055,y:195,w:250,h:74, type:'hub', title:'Văn bản / Tài liệu', sub:'van_ban.document', tags:['doclink','care'],
+   based:'Số/ký hiệu, nội dung, file đính kèm, loại văn bản, khách hàng/nhân sự liên quan.', how:'Là hồ sơ văn bản trung tâm, có thể gắn với KH hoặc NV.', out:'Đi vào luồng xử lý, duyệt, phát hành, lưu trữ, liên thông.'},
+  {id:'docin', lane:'vb', x:960,y:320,w:150,h:62, type:'data', title:'Văn bản đến', sub:'van_ban_den', tags:['doclink'],
+   based:'Nơi gửi, số đến, ngày nhận.', how:'Tiếp nhận văn bản từ bên ngoài/khách hàng.', out:'Giao nhân sự xử lý.'},
+  {id:'docout', lane:'vb', x:1150,y:320,w:150,h:62, type:'data', title:'Văn bản đi', sub:'van_ban_di', tags:['doclink'],
+   based:'Nơi nhận, người ký, file gửi đi.', how:'Soạn/trình ký/gửi văn bản cho khách hàng/cơ quan.', out:'Phản hồi khách hàng hoặc đối tác.'},
+  {id:'route', lane:'vb', x:1055,y:440,w:250,h:70, type:'action', title:'Luồng xử lý / Chuyển tiếp', sub:'van_ban.routing', tags:['doclink'],
+   based:'Nhân viên được giao, hạn xử lý, ghi chú.', how:'Giao việc xử lý văn bản cho nhân sự phù hợp.', out:'Biết ai đang giữ văn bản và cần làm gì.'},
+  {id:'approve', lane:'vb', x:1055,y:555,w:250,h:70, type:'action', title:'Phê duyệt / Ủy quyền', sub:'approval + delegation', tags:['doclink'],
+   based:'Cấp duyệt, người duyệt, ủy quyền khi vắng.', how:'Người có quyền duyệt/từ chối; có thể ủy quyền.', out:'Văn bản được duyệt, phát hành hoặc trả lại.'},
+  {id:'link', lane:'vb', x:1055,y:690,w:250,h:70, type:'action', title:'Liên thông / Lưu trữ', sub:'lien_thong + folder/version', tags:['doclink'],
+   based:'Trạng thái đã duyệt/phát hành, nơi nhận.', how:'Gửi văn bản sang hệ thống khác hoặc lưu trữ có kiểm soát.', out:'Nhật ký gửi/nhận, hồ sơ lưu trữ, phiên bản.'},
+];
+
+const links = [
+  {from:'dept',to:'hr',label:'thuộc bộ phận',tags:['hrdata']},
+  {from:'role',to:'hr',label:'có vai trò',tags:['hrdata','doclink']},
+  {from:'hr',to:'assign',label:'được phân công',tags:['hrdata','care']},
+  {from:'perf',to:'hr',label:'năng lực/phù hợp',tags:['hrdata','care']},
+  {from:'assign',to:'customer',label:'phụ trách KH',tags:['care','hrdata']},
+  {from:'assign',to:'lead',label:'phụ trách lead',tags:['care','hrdata']},
+  {from:'lead',to:'customer',label:'chuyển thành KH',tags:['care'],flow:true},
+  {from:'customer',to:'interact',label:'lịch sử trao đổi',tags:['care'],flow:true},
+  {from:'customer',to:'appoint',label:'đặt lịch hẹn',tags:['care'],flow:true},
+  {from:'customer',to:'ticket',label:'yêu cầu hỗ trợ',tags:['care'],flow:true},
+  {from:'interact',to:'quote',label:'có nhu cầu',tags:['care'],flow:true},
+  {from:'appoint',to:'quote',label:'tạo báo giá',tags:['care'],flow:true},
+  {from:'quote',to:'contract',label:'chốt hợp đồng',tags:['care','doclink'],flow:true},
+  {from:'contract',to:'invoice',label:'tạo hóa đơn',tags:['care'],flow:true},
+  {from:'hr',to:'interact',label:'thực hiện CSKH',tags:['care','hrdata']},
+  {from:'hr',to:'appoint',label:'phụ trách hẹn',tags:['care','hrdata']},
+  {from:'hr',to:'ticket',label:'xử lý ticket',tags:['care','hrdata']},
+
+  {from:'customer',to:'doc',label:'văn bản gắn KH',tags:['doclink','care']},
+  {from:'hr',to:'doc',label:'NV tạo/phụ trách',tags:['doclink','hrdata']},
+  {from:'quote',to:'doc',label:'file báo giá',tags:['doclink','care']},
+  {from:'contract',to:'doc',label:'file hợp đồng',tags:['doclink','care']},
+  {from:'doc',to:'docin',label:'tiếp nhận',tags:['doclink']},
+  {from:'doc',to:'docout',label:'gửi đi',tags:['doclink']},
+  {from:'doc',to:'route',label:'giao xử lý',tags:['doclink'],flow:true},
+  {from:'route',to:'hrdoc',label:'NV nhận xử lý',tags:['doclink','hrdata']},
+  {from:'hrdoc',to:'approve',label:'trình duyệt',tags:['doclink'],flow:true},
+  {from:'approve',to:'link',label:'phát hành/lưu',tags:['doclink'],flow:true},
+  {from:'role',to:'approve',label:'quyền duyệt',tags:['doclink','hrdata']},
+];
+
+const byId = Object.fromEntries(nodes.map(n=>[n.id,n]));
+const svg = document.getElementById('svg');
+const NS = 'http://www.w3.org/2000/svg';
+
+function esc(s){return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));}
+
+function nodeColor(n){
+  if(n.lane==='ns') return {fill:'#fff', stroke:'#d77b7b', head:'#c55555', soft:'#fdeeee'};
+  if(n.lane==='kh') return {fill:'#fff', stroke:'#6ab58d', head:'#2f8a5a', soft:'#edf8f2'};
+  return {fill:'#fff', stroke:'#e3b25b', head:'#c07a00', soft:'#fff7e8'};
+}
+
+function draw(){
+  const gLinks = document.getElementById('links');
+  const gNodes = document.getElementById('nodes');
+  gLinks.innerHTML=''; gNodes.innerHTML='';
+
+  links.forEach((l,i)=>{
+    const a=byId[l.from], b=byId[l.to];
+    if(!a||!b) return;
+    const p = pathBetween(a,b);
+    const path = document.createElementNS(NS,'path');
+    path.setAttribute('d', p.d);
+    path.setAttribute('class','link'+(l.flow?' flow':''));
+    path.setAttribute('marker-end','url(#arrow)');
+    path.dataset.from=l.from; path.dataset.to=l.to; path.dataset.tags=l.tags.join(',');
+    path.dataset.label=l.label;
+    gLinks.appendChild(path);
+
+    const tx = document.createElementNS(NS,'text');
+    tx.setAttribute('x', p.mx); tx.setAttribute('y', p.my-4);
+    tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','11'); tx.setAttribute('fill','#7892a6');
+    tx.dataset.from=l.from; tx.dataset.to=l.to; tx.dataset.tags=l.tags.join(',');
+    tx.textContent=l.label;
+    gLinks.appendChild(tx);
+  });
+
+  nodes.forEach(n=>{
+    const c=nodeColor(n);
+    const g=document.createElementNS(NS,'g');
+    g.setAttribute('class','node');
+    g.dataset.id=n.id; g.dataset.tags=n.tags.join(','); g.dataset.lane=n.lane;
+    g.setAttribute('transform',`translate(${n.x-n.w/2},${n.y-n.h/2})`);
+    g.innerHTML = `
+      <rect class="card" x="0" y="0" width="${n.w}" height="${n.h}" rx="16" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2" filter="url(#soft)"/>
+      <rect x="0" y="0" width="${n.w}" height="${n.type==='hub'?34:28}" rx="16" fill="${c.soft}"/>
+      <rect x="0" y="${n.type==='hub'?20:16}" width="${n.w}" height="14" fill="${c.soft}"/>
+      <text x="${n.w/2}" y="${n.type==='hub'?23:19}" text-anchor="middle" font-size="${n.type==='hub'?16:13.5}" font-weight="800" fill="${c.head}">${esc(n.title)}</text>
+      <text x="${n.w/2}" y="${n.type==='hub'?50:42}" text-anchor="middle" font-size="11.5" fill="#6a7f91">${esc(n.sub)}</text>
+      ${n.type==='hub'?`<text x="${n.w/2}" y="67" text-anchor="middle" font-size="11" fill="#7a8da0">Bấm để xem chi tiết</text>`:''}
+    `;
+    g.addEventListener('click',()=>selectNode(n.id));
+    gNodes.appendChild(g);
+  });
+}
+
+function pathBetween(a,b){
+  const ax=a.x, ay=a.y, bx=b.x, by=b.y;
+  const dx=bx-ax, dy=by-ay;
+  // choose anchor points
+  let x1=ax,y1=ay,x2=bx,y2=by;
+  const padX= (n)=>n.w/2, padY=(n)=>n.h/2;
+  if(Math.abs(dx) > Math.abs(dy)){
+    x1 = ax + Math.sign(dx)*padX(a); y1 = ay + dy*0.15;
+    x2 = bx - Math.sign(dx)*padX(b); y2 = by - dy*0.15;
+  } else {
+    y1 = ay + Math.sign(dy)*padY(a); x1 = ax + dx*0.15;
+    y2 = by - Math.sign(dy)*padY(b); x2 = bx - dx*0.15;
+  }
+  const mx=(x1+x2)/2, my=(y1+y2)/2;
+  const cx = mx + (Math.abs(dx)>Math.abs(dy)?0:(dx*0.12));
+  const cy = my + (Math.abs(dx)>Math.abs(dy)?(dy*0.12):0);
+  return {d:`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, mx:(x1+x2)/2 + (cx-(x1+x2)/2)*0.5, my:(y1+y2)/2 + (cy-(y1+y2)/2)*0.5};
+}
+
+let activeNode = null;
+let activeFilter = 'all';
+
+function selectNode(id){
+  activeNode = (activeNode===id && activeFilter==='all') ? null : id;
+  applyState();
+  renderDetail();
+}
+window.selectNode = selectNode;
+
+function setFilter(f){
+  activeFilter=f; activeNode=null;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active', b.dataset.filter===f));
+  applyState(); renderDetail();
+}
+
+function applyState(){
+  const f = activeFilter;
+  const nodeEls=[...document.querySelectorAll('.node')];
+  const linkEls=[...document.querySelectorAll('.link')];
+  const textEls=[...document.querySelectorAll('#links text')];
+
+  function nodeMatch(n){
+    if(f==='all') return true;
+    return n.tags.includes(f);
+  }
+  function linkMatch(l){
+    if(f==='all') return true;
+    return l.tags.split(',').includes(f);
+  }
+
+  const related = new Set();
+  if(activeNode){
+    related.add(activeNode);
+    links.forEach(l=>{ if(l.from===activeNode) related.add(l.to); if(l.to===activeNode) related.add(l.from); });
+  }
+
+  nodeEls.forEach(el=>{
+    const id=el.dataset.id;
+    const n=byId[id];
+    const matchFilter=nodeMatch(n);
+    const matchNode = !activeNode || related.has(id);
+    el.classList.toggle('dim', !(matchFilter && matchNode));
+    el.classList.toggle('active', activeNode===id);
+  });
+
+  linkEls.forEach(el=>{
+    const from=el.dataset.from,to=el.dataset.to;
+    const matchFilter=linkMatch(el.dataset);
+    const matchNode=!activeNode || (from===activeNode || to===activeNode);
+    const on = matchFilter && matchNode;
+    el.classList.toggle('dim', !on);
+    el.classList.toggle('active', on && (!!activeNode || f!=='all'));
+    el.setAttribute('marker-end', on && (!!activeNode || f!=='all') ? 'url(#arrowActive)' : 'url(#arrow)');
+  });
+  textEls.forEach(el=>{
+    const matchFilter=linkMatch(el.dataset);
+    const matchNode=!activeNode || (el.dataset.from===activeNode || el.dataset.to===activeNode);
+    el.style.opacity = (matchFilter && matchNode) ? (activeNode||f!=='all'?1:0.75) : 0.06;
+    el.style.fill = (activeNode||f!=='all') && matchFilter && matchNode ? '#2f6f67' : '#7892a6';
+    el.style.fontWeight = (activeNode && (el.dataset.from===activeNode||el.dataset.to===activeNode)) ? '700':'400';
+  });
+
+  const cap = {
+    all:['Chọn một khối hoặc một nút lọc để xem luồng liên kết','Ví dụ: "Luồng chăm sóc khách hàng" sẽ tô sáng các bước từ Lead đến Hóa đơn.'],
+    care:['Luồng chăm sóc khách hàng','Lead → Khách hàng → Tương tác/Lịch hẹn/Ticket → Báo giá → Hợp đồng → Hóa đơn (nhân sự phụ trách xuyên suốt).'],
+    doclink:['Liên kết Văn bản với Khách hàng và Nhân sự','Văn bản gắn KH/NV → chuyển xử lý (routing) → phê duyệt/ủy quyền → phát hành/lưu trữ/liên thông.'],
+    hrdata:['Dữ liệu nhân sự dùng để chăm sóc khách hàng','Phòng ban, chức vụ, hồ sơ/năng lực giúp chọn đúng nhân viên phụ trách và đúng người xử lý/duyệt.']
+  }[f];
+  document.getElementById('flowText').textContent=cap[0];
+  document.getElementById('flowSub').textContent=cap[1];
+}
+
+function renderDetail(){
+  const d=document.getElementById('detail');
+  if(!activeNode){
+    const intro = {
+      all: `<h3>Tổng quan</h3>
+        <p>Ba trục chính liên kết với nhau:</p>
+        <div class="box"><ul>
+          <li><span class="tag t-ns">Nhân sự</span> là người phụ trách khách hàng và là người xử lý/duyệt văn bản.</li>
+          <li><span class="tag t-kh">Khách hàng</span> được chăm sóc qua lead, tương tác, lịch hẹn, ticket, báo giá, hợp đồng, hóa đơn.</li>
+          <li><span class="tag t-vb">Văn bản</span> là hồ sơ/chứng từ gắn với khách hàng hoặc nhân sự, có luồng xử lý và phê duyệt.</li>
+        </ul></div>
+        <p class="small">Bấm trực tiếp vào từng khối trong sơ đồ để xem chi tiết.</p>`,
+      care: `<h3>Luồng chăm sóc khách hàng</h3>
+        <p><b>Nhân sự chăm sóc khách hàng dựa vào đâu?</b></p>
+        <div class="box"><ul>
+          <li>Hồ sơ khách hàng: tên, liên hệ, loại khách, trạng thái, nhu cầu.</li>
+          <li>Lịch sử: tương tác, lịch hẹn, ticket hỗ trợ, báo giá, hợp đồng, hóa đơn.</li>
+          <li>Phân công: <b>nhân viên phụ trách</b> khách hàng/lead.</li>
+        </ul></div>
+        <p><b>Chăm sóc như thế nào?</b></p>
+        <div class="box"><ul>
+          <li>Tiếp nhận <b>Lead</b> → gán nhân viên → chuyển thành <b>Khách hàng</b>.</li>
+          <li>Gọi/gặp/email (<b>Tương tác</b>), đặt <b>Lịch hẹn</b>, xử lý <b>Ticket</b>.</li>
+          <li>Khi có nhu cầu: tạo <b>Báo giá</b> → chốt <b>Hợp đồng</b> → theo dõi <b>Hóa đơn</b>.</li>
+          <li>Hệ thống tạo nhắc việc/hoạt động cho nhân viên phụ trách khi có khiếu nại, hợp đồng sắp hết hạn, hóa đơn quá hạn...</li>
+        </ul></div>`,
+      doclink: `<h3>Liên kết Văn bản - Khách hàng - Nhân sự</h3>
+        <div class="box"><ul>
+          <li><b>Văn bản</b> có thể gắn với <b>Khách hàng</b> và <b>Nhân viên phụ trách</b> (<span class="small">van_ban.document</span>).</li>
+          <li>Văn bản đến/đi lưu thông tin nơi gửi/nhận, người ký, file đính kèm.</li>
+          <li>Văn bản đi qua <b>luồng xử lý</b> (giao nhân sự), <b>phê duyệt nhiều cấp</b> (có thể ủy quyền), rồi phát hành/lưu trữ.</li>
+          <li>Báo giá/hợp đồng của khách hàng cũng sinh ra tài liệu/văn bản liên quan.</li>
+          <li>Có thể <b>liên thông</b> văn bản sang hệ thống khác (demo).</li>
+        </ul></div>`,
+      hrdata: `<h3>Dữ liệu nhân sự dùng cho chăm sóc khách hàng</h3>
+        <div class="box"><ul>
+          <li><b>Hồ sơ nhân viên</b>: tên, liên hệ, phòng ban, chức vụ — dùng để chọn người phụ trách.</li>
+          <li><b>Phòng ban/Chức vụ</b>: xác định bộ phận bán hàng/hỗ trợ/giám đốc duyệt.</li>
+          <li><b>Phân công phụ trách</b>: khách hàng/lead có trường nhân viên phụ trách.</li>
+          <li><b>Nhắc việc tự động</b>: ticket quá hạn, hợp đồng sắp hết hạn, hóa đơn quá hạn được giao cho nhân viên phụ trách.</li>
+          <li><b>Vai trò bảo mật</b>: quyết định ai được xem/duyệt văn bản.</li>
+        </ul></div>`
+    }[activeFilter];
+    d.innerHTML=intro; return;
+  }
+  const n=byId[activeNode];
+  const laneName = {ns:'Nhân sự', kh:'Khách hàng', vb:'Văn bản'}[n.lane];
+  const laneTag = {ns:'t-ns', kh:'t-kh', vb:'t-vb'}[n.lane];
+  const outs = links.filter(l=>l.from===n.id).map(l=>byId[l.to].title);
+  const ins = links.filter(l=>l.to===n.id).map(l=>byId[l.from].title);
+  d.innerHTML = `
+    <h3>${esc(n.title)}</h3>
+    <p><span class="tag ${laneTag}">${laneName}</span><span class="tag t-flow">${esc(n.sub)}</span></p>
+    <div class="kv">
+      <div>Dựa vào</div><div>${esc(n.based)}</div>
+      <div>Thực hiện</div><div>${esc(n.how)}</div>
+      <div>Kết quả</div><div>${esc(n.out)}</div>
+    </div>
+    <div class="box"><b>Nhận dữ liệu từ</b><ul>${ins.length?ins.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>(điểm bắt đầu)</li>'}</ul></div>
+    <div class="box"><b>Chuyển/ảnh hưởng tới</b><ul>${outs.length?outs.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>(điểm kết thúc)</li>'}</ul></div>
+    <p class="small">Bấm vào khối khác để so sánh, hoặc bấm lại khối này để bỏ chọn.</p>
+  `;
+}
+
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+draw();
+setFilter('all');
+</script>
+</body>
+</html>

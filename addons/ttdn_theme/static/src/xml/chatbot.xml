@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ttdn_theme.Chatbot">
+        <div class="ttdn-chatbot-root">
+            <div t-if="this.state.open" class="ttdn-chatbot-panel" role="dialog"
+                 aria-label="Trợ lý AI TTDN" t-on-keydown="(ev) => this.onKeyDown(ev)">
+                <div class="ttdn-chatbot-head">
+                    <div class="ttdn-chatbot-title">
+                        <span class="ttdn-chatbot-avatar" aria-hidden="true">AI</span>
+                        <div>
+                            <strong>Trợ lý TTDN</strong>
+                            <small t-if="this.state.status and this.state.status.roles">
+                                <t t-out="(this.state.status.roles || []).join(', ')"/>
+                            </small>
+                            <small t-else="">Chỉ tra cứu dữ liệu theo quyền của bạn</small>
+                        </div>
+                    </div>
+                    <button type="button" class="ttdn-chatbot-close" t-on-click="() => this.close()"
+                            aria-label="Đóng trợ lý">&#215;</button>
+                </div>
+
+                <div t-if="this.state.status and !this.state.status.configured" class="ttdn-chatbot-warn" role="status">
+                    Chatbot chưa được cấu hình khóa Gemini trên máy chủ (GEMINI_API_KEY).
+                </div>
+
+                <div class="ttdn-chatbot-messages" aria-live="polite">
+                    <t t-foreach="this.state.messages" t-as="msg" t-key="msg_index">
+                        <div t-attf-class="ttdn-chatbot-row {{ msg.role === 'user' ? 'is-user' : 'is-bot' }}">
+                            <div class="ttdn-chatbot-bubble">
+                                <t t-out="msg.content"/>
+                            </div>
+                            <div t-if="(msg.actions || []).length" class="ttdn-chatbot-actions">
+                                <button t-foreach="msg.actions" t-as="act" t-key="act_index"
+                                        type="button" class="ttdn-chatbot-action"
+                                        t-on-click="() => this.onAction(act)">
+                                    <t t-out="act.label"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                    <div t-if="this.state.sending" class="ttdn-chatbot-row is-bot">
+                        <div class="ttdn-chatbot-bubble is-typing" role="status">Đang tra cứu…</div>
+                    </div>
+                </div>
+
+                <div t-if="this.state.messages.length &lt;= 1" class="ttdn-chatbot-suggestions">
+                    <button t-foreach="this.suggestions" t-as="sug" t-key="sug_index"
+                            type="button" class="ttdn-chatbot-chip"
+                            t-att-disabled="this.state.sending"
+                            t-on-click="() => this.send(sug)">
+                        <t t-out="sug"/>
+                    </button>
+                </div>
+
+                <form class="ttdn-chatbot-form" t-on-submit.prevent="() => this.send()">
+                    <textarea class="ttdn-chatbot-input" rows="2"
+                              placeholder="Hỏi về văn bản, khách hàng, nhân sự…"
+                              t-att-value="this.state.input"
+                              t-att-disabled="this.state.sending"
+                              t-on-input="(ev) => this.onInput(ev)"
+                              t-on-keydown="(ev) => this.onKeyDown(ev)"/>
+                    <button type="submit" class="ttdn-chatbot-send"
+                            t-att-disabled="!this.canSend" aria-label="Gửi câu hỏi">
+                        <t t-if="this.state.sending">…</t>
+                        <t t-else="">Gửi</t>
+                    </button>
+                </form>
+                <p class="ttdn-chatbot-note">Chỉ đọc dữ liệu bạn có quyền xem · Không tạo/sửa/xóa</p>
+            </div>
+
+            <button type="button" class="ttdn-chatbot-fab"
+                    t-att-aria-expanded="this.state.open ? 'true' : 'false'"
+                    t-att-aria-label="this.state.open ? 'Đóng trợ lý AI' : 'Mở trợ lý AI'"
+                    t-on-click="() => this.toggle()">
+                <t t-if="this.state.open">&#215;</t>
+                <t t-else="">AI</t>
+            </button>
+        </div>
+    </t>
+
+</templates>

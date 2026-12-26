@@ -23,8 +23,6 @@
         'views/loai_van_ban.xml',
         'views/dashboard.xml',
         'views/menu.xml',
-        'views/van_ban_delegation.xml',
-        'views/van_ban_lien_thong.xml',
         'report/so_van_ban_report.xml',
     ],
     # Dashboard Văn bản + Folder Explorer được vẽ lại bằng OWL trong module ttdn_theme (Odoo 20).
